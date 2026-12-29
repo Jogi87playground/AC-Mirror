@@ -1,0 +1,40 @@
+# ================= Secrets & Local Runtime Configs =================
+# Never commit live pairing tokens, device lists, or tunnel URLs!
+**/mirror_config.json
+**/mirror_app_config.json
+**/mirror_devices.json
+logs/
+*.log
+tunnel_url.txt
+cloudflared.exe
+
+# ================= Python & PyInstaller =================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+desktop/build/
+desktop/dist/
+desktop/dist_update/
+
+# ================= Android & Gradle =================
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+
+# ================= IDEs & OS =================
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

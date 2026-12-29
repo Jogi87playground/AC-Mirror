@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC Mirror v1.3.1 — Documentation &amp; Usage Scenarios Hub</title>
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--bd:#30363d;
+  --tx:#e6edf3;--mut:#8b949e;--acc:#38bdf8;--ok:#34d399;
+  --warn:#f59e0b;--bad:#f87171;--vio:#c084fc;--gold:#fbbf24;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+header{background:linear-gradient(135deg,#0f172a,#161b22 55%,#1b263b);border-bottom:1px solid var(--bd);padding:28px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.brand{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.6px;text-transform:uppercase;text-decoration:none}
+.lang-nav{display:flex;gap:8px;flex-wrap:wrap}
+.lang-nav a{
+  text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;
+  background:var(--bg3);color:var(--tx);border:1px solid var(--bd);transition:.15s;
+}
+.lang-nav a:hover,.lang-nav a.active{border-color:var(--acc);color:var(--acc);background:rgba(56,189,248,.14)}
+header h1{margin:0 0 8px;font-size:28px;letter-spacing:.2px}
+.sub{color:var(--mut);font-size:15px;max-width:980px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px}
+.t-ok{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+.t-warn{background:rgba(245,158,11,.15);color:var(--warn);border:1px solid rgba(245,158,11,.4)}
+.t-info{background:rgba(56,189,248,.15);color:var(--acc);border:1px solid rgba(56,189,248,.4)}
+.t-vio{background:rgba(192,132,252,.15);color:var(--vio);border:1px solid rgba(192,132,252,.4)}
+
+main{max-width:1140px;margin:0 auto;padding:22px 32px 72px}
+h2{font-size:22px;margin:42px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+h2 .n{color:var(--acc);font-family:ui-monospace,Consolas,monospace;margin-right:8px}
+h3{font-size:17px;margin:22px 0 8px;color:var(--vio)}
+p,li{color:#c9d1d9}
+code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#1f242c;padding:2px 6px;border-radius:5px;color:#7dd3fc}
+kbd{border:1px solid var(--bd);color:var(--tx)}
+a{color:var(--acc)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--bd);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--acc);font-weight:700}
+tr:nth-child(even) td{background:#12161c}
+
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:18px 22px;margin:14px 0}
+.toc{columns:2;column-gap:32px}
+.toc a{color:var(--acc);text-decoration:none;display:block;padding:4px 0;font-weight:600}
+.toc a:hover{text-decoration:underline}
+
+.rule{border-left:3px solid var(--ok);background:#101c16;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.warn{border-left:3px solid var(--warn);background:#1c170f;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.risk{border-left:3px solid var(--bad);background:#1e1214;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+
+.steps{counter-reset:s;list-style:none;padding-left:0;margin:12px 0}
+.steps>li{counter-increment:s;position:relative;padding:7px 0 7px 42px}
+.steps>li::before{
+  content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;
+  background:var(--bg3);border:1px solid var(--acc);color:var(--acc);font-weight:700;
+  text-align:center;line-height:26px;font-size:13px;
+}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:16px 0}
+.box{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.box b{color:var(--acc);display:block;margin-bottom:6px;font-size:15.5px}
+
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.scenario{
+  background:linear-gradient(180deg,var(--bg2),#131922);border:1px solid var(--bd);
+  border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;
+}
+.scenario:hover{border-color:rgba(56,189,248,.55)}
+.sc-head{display:flex;align-items:center;gap:10px}
+.sc-num{
+  font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+  padding:3px 8px;border-radius:6px;background:rgba(192,132,252,.16);color:var(--vio);border:1px solid rgba(192,132,252,.35);
+}
+.sc-title{font-size:16px;font-weight:700;color:var(--tx);margin:0}
+.sc-goal{font-size:13.5px;color:var(--mut);margin:0}
+.sc-steps{margin:4px 0 0;padding-left:18px;font-size:14px}
+.sc-steps li{margin:4px 0}
+.sc-tip{margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd);font-size:13px;color:var(--ok)}
+
+.diagram{
+  background:#0b0f19;border:1px solid rgba(56,189,248,.35);border-radius:12px;
+  padding:18px;margin:16px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px;
+  color:#bae6fd;overflow-x:auto;white-space:pre;line-height:1.55;
+}
+
+.chk-list{list-style:none;padding:0;margin:10px 0}
+.chk-list li{
+  display:flex;align-items:flex-start;gap:10px;padding:9px 12px;margin:6px 0;
+  background:var(--bg3);border:1px solid var(--bd);border-radius:8px;cursor:pointer;
+}
+.chk-list input{margin-top:4px;transform:scale(1.2);accent-color:var(--ok);cursor:pointer}
+.chk-list li.done{opacity:.65;border-color:rgba(52,211,153,.45)}
+.chk-list li.done span{text-decoration:line-through;color:var(--mut)}
+
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}
+.btn{
+  background:var(--bg3);color:var(--tx);border:1px solid var(--acc);border-radius:8px;
+  padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;
+}
+.btn:hover{background:rgba(56,189,248,.16)}
+.progress-pill{font-size:13px;font-weight:700;color:var(--ok);margin-left:auto}
+
+.community-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.comm-btn{
+  text-decoration:none;background:var(--bg3);border:1px solid var(--bd);color:var(--tx);
+  padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;transition:.15s;
+}
+.comm-btn:hover{border-color:var(--acc);color:var(--acc)}
+.comm-btn.kofi{border-color:rgba(251,191,36,.5);color:var(--gold)}
+
+footer{border-top:1px solid var(--bd);color:var(--mut);font-size:13px;padding:22px 32px;text-align:center}
+@media (max-width:720px){
+  header,main{padding-left:16px;padding-right:16px}
+  .toc{columns:1}
+}
+@media print{
+  body{background:#fff;color:#000}p,li,td{color:#000}
+  header,.card,.box,.scenario,.diagram{background:#fff;color:#000;border-color:#ccc}
+  .toolbar,.lang-nav{display:none}
+}
+
+.lang-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:24px 0}
+.lang-card{
+  text-decoration:none;background:linear-gradient(180deg,var(--bg2),#121822);
+  border:1px solid var(--bd);border-radius:14px;padding:22px;color:var(--tx);
+  display:flex;flex-direction:column;gap:8px;transition:.18s;
+}
+.lang-card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.lc-flag{font-size:30px}
+.lc-title{font-size:19px;font-weight:700;color:var(--acc)}
+.lc-desc{font-size:14px;color:var(--mut);line-height:1.5}
+.lc-cta{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--ok)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <span class="brand">Aquarius Codex · AC Mirror v1.3.1</span>
+    <nav class="lang-nav"><a href="README.html" class="active">🏠 Hub</a><a href="User_Guide_EN.html">🇬🇧 English</a><a href="Poradnik_PL.html">🇵🇱 Polski</a><a href="Rukovodstvo_RU.html">🇷🇺 Русский</a><a href="User_Guide_ZH.html">🇨🇳 中文</a></nav>
+  </div>
+  <h1>AC Mirror — Documentation &amp; Usage Scenarios</h1>
+  <div class="sub">
+    Bidirectional remote desktop and screen mirroring: <b>Windows ↔ Android Phone (24/7 Server) ↔ Tablet</b>.<br>
+    Choose your language below for the complete installation manual, control reference, 7 real-world usage scenarios, interactive setup checklist, and troubleshooting guide.
+  </div>
+  <div class="badges">
+    <span class="tag t-info">AC Mirror v1.3.1</span>
+    <span class="tag t-ok">LAN → Tailscale → Cloudflare Tunnel</span>
+    <span class="tag t-vio">QR Code Pairing (5s)</span>
+    <span class="tag t-warn">Open / Non-Commercial License</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="lang-cards">
+    <a class="lang-card" href="Poradnik_PL.html">
+      <div class="lc-flag">🇵🇱</div>
+      <div class="lc-title">Polski — Poradnik i Scenariusze</div>
+      <div class="lc-desc">Pełna instrukcja instalacji Windows/Android, opis gestów i PPM, Tryb Serwera 24/7 bez roota, 7 praktycznych scenariuszy użytkowania oraz checklista i FAQ.</div>
+      <div class="lc-cta">Otwórz Poradnik_PL.html →</div>
+    </a>
+
+    <a class="lang-card" href="User_Guide_EN.html">
+      <div class="lc-flag">🇬🇧</div>
+      <div class="lc-title">English — User Guide &amp; Scenarios</div>
+      <div class="lc-desc">Complete Windows &amp; Android setup guide, gestures &amp; right-click modes, no-root Android Server Mode, 7 real-world usage scenarios, interactive checklist &amp; FAQ.</div>
+      <div class="lc-cta">Open User_Guide_EN.html →</div>
+    </a>
+
+    <a class="lang-card" href="Rukovodstvo_RU.html">
+      <div class="lc-flag">🇷🇺</div>
+      <div class="lc-title">Русский — Руководство и сценарии</div>
+      <div class="lc-desc">Подробная инструкция для Windows и Android, жесты и режимы мыши, телефон как сервер 24/7 без root, 7 практических сценариев использования, чек-лист и FAQ.</div>
+      <div class="lc-cta">Открыть Rukovodstvo_RU.html →</div>
+    </a>
+
+    <a class="lang-card" href="User_Guide_ZH.html">
+      <div class="lc-flag">🇨🇳</div>
+      <div class="lc-title">中文 — 用户指南与使用场景</div>
+      <div class="lc-desc">Windows 与 Android 完整配置教程、触控模式与手势详解、免 Root 手机 24/7 服务器模式、7 大实用落地场景、交互式检查清单与故障排查。</div>
+      <div class="lc-cta">打开 User_Guide_ZH.html →</div>
+    </a>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:4px"><span class="n">⚡</span>Quick Architecture Summary</h2>
+    <div class="diagram">                 ┌────────────────────────────────────────────────┐
+                 │                WINDOWS PC (HOST)               │
+                 │   • AC Mirror.exe (:8766) — Host + Viewer      │
+                 │   • MJPEG/JPEG Stream + Win32 SendInput        │
+                 └───────────────▲────────────────┬───────────────┘
+          Full Windows desktop   │                │  View & control phone
+          from tablet or phone   │                │  from PC (mouse/keyboard)
+                                 │                ▼
+┌────────────────────────────────┴───┐        ┌────────────────────────────────────┐
+│     TABLET / PHONE (Controller)    │───────►│    ANDROID PHONE (24/7 SERVER)     │
+│   • AC Mirror APK (Client)         │  LAN / │   • AC Mirror APK (Server Mode)    │
+│   • Saved multi-device cards       │ Tailsc.│   • MediaProjection (live screen)  │
+│   • Trackpad / Touch / Touchpad    │        │   • Accessibility (no-root touch)  │
+└────────────────────────────────────┘        └────────────────────────────────────┘</div>
+    <div class="rule">
+      <b>License:</b> Source-available under the <a href="../LICENSE">Aquarius Codex Non-Commercial License</a> (free for personal, home &amp; educational use). Third-party open-source notices: <a href="../THIRD_PARTY_LICENSES">THIRD_PARTY_LICENSES</a>.
+    </div>
+    
+    <div class="community-links">
+      <a class="comm-btn" href="https://aquariuscodex.com" target="_blank" rel="noopener">🌐 Website: aquariuscodex.com</a>
+      <a class="comm-btn" href="https://www.tiktok.com/@jogin87" target="_blank" rel="noopener">🎵 TikTok: @jogin87</a>
+      <a class="comm-btn" href="https://www.facebook.com/profile.php?id=100024754463985" target="_blank" rel="noopener">📘 Facebook</a>
+      <a class="comm-btn kofi" href="https://ko-fi.com/jogin87" target="_blank" rel="noopener">☕ Support on Ko-fi: ko-fi.com/jogin87</a>
+    </div>
+    
+  </div>
+
+</main>
+
+<footer>
+  AC Mirror v1.3.1 · Copyright &copy; 2026 Michał Chałupczak (@jogin87) · Aquarius Codex
+</footer>
+</body>
+</html>

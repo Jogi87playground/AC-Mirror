@@ -1,0 +1,74 @@
+Aquarius Codex | AC Mirror — Non-Commercial License
+Copyright (c) 2026 Michał Chałupczak (@jogin87). All rights reserved.
+
+1. Permitted Non-Commercial Use
+You are granted a free, non-exclusive, revocable license to download, install,
+build, run, use, and privately modify this software and its source code
+(including the Windows desktop application/host and the Android mobile/tablet
+application/host) strictly for personal, educational, or non-commercial
+purposes.
+
+2. Prohibited Uses
+You may NOT use this software, its source code, or any modified version of it
+for any commercial purpose or unauthorized redistribution without prior written
+permission from the copyright holder. Prohibited uses include, but are not
+limited to:
+- Use by businesses, corporations, IT service providers, managed service
+  providers (MSPs), or other commercial entities;
+- Selling, sublicensing, renting, or offering the software as a paid service
+  (including SaaS, paid remote support/helpdesk services, commercial device
+  farms, or commercial automation workflows);
+- Pre-installing, bundling, or distributing the software with commercial
+  hardware, mobile devices, or commercial software packages;
+- Redistributing the software or modified versions publicly (including
+  standalone Windows executables, Android APK builds, or public forks) without
+  prior written permission;
+- Removing, obscuring, or circumventing copyright notices, license notices,
+  branding, community/support links, or attribution identifiers included in the
+  software.
+
+3. Commercial Licensing & Partnerships
+The copyright holder retains all rights to use this software commercially and
+to grant separate commercial licenses. If you represent a company, IT provider,
+or wish to use Aquarius Codex | AC Mirror for commercial purposes, please
+contact the author:
+Email: contact@aquariuscodex.com
+Website: https://aquariuscodex.com
+
+4. Contributions, Feedback & Logs
+By submitting any code, pull requests, bug reports, logs, feedback, ideas, or
+suggestions to this repository (including via GitHub Issues, Discussions, or
+email), you grant the copyright holder a perpetual, irrevocable, worldwide,
+royalty-free license to use, modify, distribute, and relicense your
+contributions under both this Non-Commercial License and any separate
+commercial license. You acknowledge that submitting any contribution or
+feedback does not grant you any ownership rights, co-authorship, equity, or
+entitlement to compensation or royalties from this software or its future
+commercial versions.
+
+5. Device Authorization, Third-Party Components & External Services
+This software is a general-purpose bidirectional remote desktop and
+screen-mirroring tool. You are solely responsible for ensuring that you own or
+hold explicit authorization to connect to, view, or control any Windows
+computer, Android phone, or tablet paired with this software, and for keeping
+your access tokens and pairing QR codes/URIs confidential.
+
+Third-party open-source components listed in THIRD_PARTY_LICENSES (including
+Python packages installed via pip or bundled into standalone executables,
+Android Jetpack/CameraX libraries, and the Gradle Wrapper) are governed solely
+by their own respective licenses; nothing in this Non-Commercial License
+restricts or limits any rights granted to you under those third-party licenses.
+Use of optional external networking tools or services (such as Tailscale or
+Cloudflare Quick Tunnels via cloudflared) is subject to those providers' own
+terms of service and licenses.
+
+6. Termination
+Any breach of the terms of this license automatically terminates your rights
+under it, without limiting any other rights or remedies of the copyright holder.
+
+7. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.

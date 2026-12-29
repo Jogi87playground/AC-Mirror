@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC Mirror v1.3.1 — Руководство пользователя и сценарии использования (RU)</title>
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--bd:#30363d;
+  --tx:#e6edf3;--mut:#8b949e;--acc:#38bdf8;--ok:#34d399;
+  --warn:#f59e0b;--bad:#f87171;--vio:#c084fc;--gold:#fbbf24;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+header{background:linear-gradient(135deg,#0f172a,#161b22 55%,#1b263b);border-bottom:1px solid var(--bd);padding:28px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.brand{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.6px;text-transform:uppercase;text-decoration:none}
+.lang-nav{display:flex;gap:8px;flex-wrap:wrap}
+.lang-nav a{
+  text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;
+  background:var(--bg3);color:var(--tx);border:1px solid var(--bd);transition:.15s;
+}
+.lang-nav a:hover,.lang-nav a.active{border-color:var(--acc);color:var(--acc);background:rgba(56,189,248,.14)}
+header h1{margin:0 0 8px;font-size:28px;letter-spacing:.2px}
+.sub{color:var(--mut);font-size:15px;max-width:980px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px}
+.t-ok{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+.t-warn{background:rgba(245,158,11,.15);color:var(--warn);border:1px solid rgba(245,158,11,.4)}
+.t-info{background:rgba(56,189,248,.15);color:var(--acc);border:1px solid rgba(56,189,248,.4)}
+.t-vio{background:rgba(192,132,252,.15);color:var(--vio);border:1px solid rgba(192,132,252,.4)}
+
+main{max-width:1140px;margin:0 auto;padding:22px 32px 72px}
+h2{font-size:22px;margin:42px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+h2 .n{color:var(--acc);font-family:ui-monospace,Consolas,monospace;margin-right:8px}
+h3{font-size:17px;margin:22px 0 8px;color:var(--vio)}
+p,li{color:#c9d1d9}
+code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#1f242c;padding:2px 6px;border-radius:5px;color:#7dd3fc}
+kbd{border:1px solid var(--bd);color:var(--tx)}
+a{color:var(--acc)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--bd);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--acc);font-weight:700}
+tr:nth-child(even) td{background:#12161c}
+
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:18px 22px;margin:14px 0}
+.toc{columns:2;column-gap:32px}
+.toc a{color:var(--acc);text-decoration:none;display:block;padding:4px 0;font-weight:600}
+.toc a:hover{text-decoration:underline}
+
+.rule{border-left:3px solid var(--ok);background:#101c16;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.warn{border-left:3px solid var(--warn);background:#1c170f;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.risk{border-left:3px solid var(--bad);background:#1e1214;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+
+.steps{counter-reset:s;list-style:none;padding-left:0;margin:12px 0}
+.steps>li{counter-increment:s;position:relative;padding:7px 0 7px 42px}
+.steps>li::before{
+  content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;
+  background:var(--bg3);border:1px solid var(--acc);color:var(--acc);font-weight:700;
+  text-align:center;line-height:26px;font-size:13px;
+}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:16px 0}
+.box{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.box b{color:var(--acc);display:block;margin-bottom:6px;font-size:15.5px}
+
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.scenario{
+  background:linear-gradient(180deg,var(--bg2),#131922);border:1px solid var(--bd);
+  border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;
+}
+.scenario:hover{border-color:rgba(56,189,248,.55)}
+.sc-head{display:flex;align-items:center;gap:10px}
+.sc-num{
+  font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+  padding:3px 8px;border-radius:6px;background:rgba(192,132,252,.16);color:var(--vio);border:1px solid rgba(192,132,252,.35);
+}
+.sc-title{font-size:16px;font-weight:700;color:var(--tx);margin:0}
+.sc-goal{font-size:13.5px;color:var(--mut);margin:0}
+.sc-steps{margin:4px 0 0;padding-left:18px;font-size:14px}
+.sc-steps li{margin:4px 0}
+.sc-tip{margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd);font-size:13px;color:var(--ok)}
+
+.diagram{
+  background:#0b0f19;border:1px solid rgba(56,189,248,.35);border-radius:12px;
+  padding:18px;margin:16px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px;
+  color:#bae6fd;overflow-x:auto;white-space:pre;line-height:1.55;
+}
+
+.chk-list{list-style:none;padding:0;margin:10px 0}
+.chk-list li{
+  display:flex;align-items:flex-start;gap:10px;padding:9px 12px;margin:6px 0;
+  background:var(--bg3);border:1px solid var(--bd);border-radius:8px;cursor:pointer;
+}
+.chk-list input{margin-top:4px;transform:scale(1.2);accent-color:var(--ok);cursor:pointer}
+.chk-list li.done{opacity:.65;border-color:rgba(52,211,153,.45)}
+.chk-list li.done span{text-decoration:line-through;color:var(--mut)}
+
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}
+.btn{
+  background:var(--bg3);color:var(--tx);border:1px solid var(--acc);border-radius:8px;
+  padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;
+}
+.btn:hover{background:rgba(56,189,248,.16)}
+.progress-pill{font-size:13px;font-weight:700;color:var(--ok);margin-left:auto}
+
+.community-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.comm-btn{
+  text-decoration:none;background:var(--bg3);border:1px solid var(--bd);color:var(--tx);
+  padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;transition:.15s;
+}
+.comm-btn:hover{border-color:var(--acc);color:var(--acc)}
+.comm-btn.kofi{border-color:rgba(251,191,36,.5);color:var(--gold)}
+
+footer{border-top:1px solid var(--bd);color:var(--mut);font-size:13px;padding:22px 32px;text-align:center}
+@media (max-width:720px){
+  header,main{padding-left:16px;padding-right:16px}
+  .toc{columns:1}
+}
+@media print{
+  body{background:#fff;color:#000}p,li,td{color:#000}
+  header,.card,.box,.scenario,.diagram{background:#fff;color:#000;border-color:#ccc}
+  .toolbar,.lang-nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="README.html">Aquarius Codex · AC Mirror v1.3.1</a>
+    <nav class="lang-nav"><a href="README.html">🏠 Hub</a><a href="User_Guide_EN.html">🇬🇧 English</a><a href="Poradnik_PL.html">🇵🇱 Polski</a><a href="Rukovodstvo_RU.html" class="active">🇷🇺 Русский</a><a href="User_Guide_ZH.html">🇨🇳 中文</a></nav>
+  </div>
+  <h1>AC Mirror v1.3.1 — Руководство и сценарии использования</h1>
+  <div class="sub">Двусторонний удалённый рабочий стол и зеркалирование экрана без сторонних облаков: <b>Windows ↔ Телефон Android (Сервер) ↔ Планшет</b>. Сопряжение по QR-коду за 5 секунд и автовыбор маршрута <code>LAN → Tailscale → Cloudflare Tunnel</code>.</div>
+  <div class="badges">
+    <span class="tag t-info">Windows + Android APK v1.3.1</span>
+    <span class="tag t-ok">Двустороннее управление без root</span>
+    <span class="tag t-vio">4 языка: EN · PL · RU · 中文</span>
+    <span class="tag t-warn">Открытая некоммерческая лицензия</span>
+  </div>
+</header>
+
+<main>
+
+<div class="card toc"><a href="#overview">1. Возможности AC Mirror и архитектура</a><a href="#install">2. Установка и настройка сети</a><a href="#windows">3. Приложение Windows (Клиент + Хост ПК)</a><a href="#android">4. Приложение Android (Рабочий стол + Сервер)</a><a href="#scenarios">5. Сценарии использования (7 практических примеров)</a><a href="#checklist">6. Интерактивный чек-лист настройки</a><a href="#troubleshooting">7. Решение проблем (FAQ)</a><a href="#security">8. Безопасность, лицензия и сообщество</a></div>
+
+<h2 id="overview"><span class="n">01</span>Что умеет AC Mirror и как взаимодействуют устройства</h2>
+<div class="diagram">                 ┌────────────────────────────────────────────────┐
+                 │             КОМПЬЮТЕР WINDOWS (ПК)             │
+                 │   • AC Mirror.exe (:8766) — Хост + Просмотр    │
+                 │   • Поток MJPEG/JPEG + Win32 SendInput         │
+                 └───────────────▲────────────────┬───────────────┘
+          Удалённый стол Windows │                │  Просмотр и управление
+          с планшета / телефона  │                │  телефоном с ПК (мышь/клав.)
+                                 │                ▼
+┌────────────────────────────────┴───┐        ┌────────────────────────────────────┐
+│   ПЛАНШЕТ / ТЕЛЕФОН (Управление)   │───────►│   ТЕЛЕФОН ANDROID (СЕРВЕР 24/7)    │
+│   • AC Mirror APK (Клиент)         │  LAN / │   • AC Mirror APK (Режим сервера)  │
+│   • Карточки всех устройств        │ Tailsc.│   • MediaProjection (живой экран)  │
+│   • Трекпад / Касание / Тачпад     │        │   • Accessibility (касания без root│
+└────────────────────────────────────┘        └────────────────────────────────────┘</div>
+<table>
+  <thead><tr><th>Направление</th><th>Возможности</th></tr></thead>
+  <tbody><tr><td><b>Windows → Телефон Android (Сервер)</b></td><td>Живой экран телефона на мониторе ПК и полное управление мышью (ЛКМ = касание, ПКМ = долгое нажатие, перетаскивание = свайп, колесо = прокрутка), ввод с клавиатуры и панель кнопок Android (Назад, Домой, Недавние, Уведомления, Разбудить, Блокировать).</td></tr><tr><td><b>Планшет / Телефон Android → Windows ПК</b></td><td>Полноэкранный удалённый рабочий стол ПК: режимы Трекпад, Касание и Только тачпад, мгновенный правый клик (ПКМ), зум двумя пальцами, перетаскивание окон, клавиатура и сочетания клавиш Windows (Ctrl+C/V/Z, Alt+Tab, Win+D, Диспетчер задач).</td></tr><tr><td><b>Планшет Android → Телефон Android (Сервер)</b></td><td>Управление одним или несколькими телефонами-серверами прямо с планшета — переключение между ПК и телефонами в одно касание.</td></tr><tr><td><b>Доступ из любой точки мира</b></td><td>Автоматический перебор маршрутов в режиме Авто: локальный Wi-Fi (<code>LAN</code>) → зашифрованная сеть <code>Tailscale (100.x.y.z)</code> → резервный <code>Cloudflare Quick Tunnel</code> или веб-клиент в браузере.</td></tr></tbody>
+</table>
+<div class="rule"><b>Совместимость и веб-доступ:</b> AC Mirror поддерживает адреса сопряжения <code>acmirror://pair?d=...</code> и <code>acalex://pair?d=...</code> (AC Remote Host). Каждый запущенный хост также открывает лёгкий веб-клиент по адресу <code>http://&lt;IP&gt;:8766/</code>.</div>
+
+<h2 id="install"><span class="n">02</span>Установка и подготовка</h2>
+<div class="grid">
+  <div class="box">
+    <b>🖥️ Windows (PC)</b>
+    <ol class="steps"><li>Запустите <code>desktop\dist\AC Mirror.exe</code> (или <code>start_ac_mirror.bat</code>, либо из исходников: <code>python desktop\ac_mirror_app.py</code>).</li><li>При первом запуске разрешите доступ для частных сетей в Брандмауэре Windows или нажмите кнопку <b>Firewall</b> на вкладке <i>Поделиться этим ПК</i>.</li><li>При закрытии окна приложение сворачивается в <b>системный трей</b> у часов и продолжает работу.</li></ol>
+  </div>
+  <div class="box">
+    <b>📱 Android (Phone &amp; Tablet)</b>
+    <ol class="steps"><li>Установите <code>AC_Mirror_v.1.3.1.apk</code> на телефон и/или планшет (Android 8.0 / API 26+).</li><li>Если телефон будет работать как <b>Сервер 24/7</b>, отключите оптимизацию батареи для AC Mirror (<i>Настройки → Приложения → AC Mirror → Батарея → Без ограничений</i>).</li><li>Выберите язык интерфейса (EN / PL / RU / 中文) на верхней панели — переключение происходит мгновенно.</li></ol>
+  </div>
+  <div class="box">
+    <b>🌍 Доступ через Интернет (Tailscale)</b>
+    <ol class="steps"><li>Установите бесплатный <b>Tailscale</b> на ПК, телефон и планшет и войдите в один аккаунт.</li><li>Каждое устройство получит постоянный адрес <code>100.x.y.z</code>, доступный откуда угодно без проброса портов на роутере.</li><li>AC Mirror автоматически определяет IP Tailscale и добавляет его в QR-код вместе с локальным IP.</li></ol>
+  </div>
+</div>
+
+<h2 id="windows"><span class="n">03</span>Приложение для Windows — подробный обзор</h2>
+<div class="card">
+  <h3>Заголовок окна и системный трей</h3>
+  <ul><li><b>🌐 Язык</b> — выбор English / Polski / Русский / 中文 (если хост работал, после перезапуска окна он включится сам).</li><li><b>❤ Поддержка</b> — окно ссылок на сообщество и поддержку проекта.</li><li><b>Статус хоста</b> — <i>Остановлен</i> / <i>запускается</i> / <i>работает :8766</i>. Правый клик по значку в трее открывает меню: <i>Показать AC Mirror</i>, <i>Перезапустить хост</i>, <i>Поддержка</i>, <i>Выход</i>.</li></ul>
+  <h3>Вкладка «📱 Устройства (просмотр и управление)»</h3>
+  <table>
+    <thead><tr><th>Кнопка</th><th>Действие</th></tr></thead>
+    <tbody><tr><td><b>▶ Подключиться и управлять (или двойной клик)</b></td><td>Открывает интерактивное окно живого экрана и управления выбранным телефоном или ПК.</td></tr><tr><td><b>📋 Вставить QR-код / URI</b></td><td>Мгновенно добавляет устройство по скопированной ссылке <code>acmirror://pair?d=...</code> или <code>acalex://pair?d=...</code>.</td></tr><tr><td><b>➕ Добавить вручную / ✏ Изменить</b></td><td>Настройка имени, типа (<code>android</code>/<code>windows</code>), LAN IP, порта, Tailscale IP:порт, URL туннеля, токена и режима маршрута.</td></tr><tr><td><b>🔎 Найти в LAN</b></td><td>Автопоиск хостов AC Mirror в локальной сети (UDP 9877 с проверкой HMAC).</td></tr><tr><td><b>🔌 Проверить / 🗑 Удалить</b></td><td>Проверка связи и токена либо удаление устройства из списка.</td></tr></tbody>
+  </table>
+  <h3>Окно просмотра и управления (Viewer)</h3>
+  <ul><li><b>Мышь:</b> ЛКМ = клик / касание; перетаскивание с ЛКМ = свайп; ПКМ = правый клик (на Android: долгое нажатие); двойной клик и колесо мыши = прокрутка.</li><li><b>Клавиатура:</b> печатайте прямо в окне или отправляйте текст целиком через поле ввода + <b>Ввести+Enter</b>. <kbd>F11</kbd> — полный экран, <kbd>Esc</kbd> — выход.</li><li><b>Качество и FPS:</b> переключатели <b>LITE / SD / HD / FHD</b> и <b>Std / 10 / 14 / 30 к/с</b> подстраивают поток под скорость сети.</li><li><b>Системные панели:</b> для Android (<i>◀ Назад, Домой, ▢ Недавние, 🔔 Уведомления, 💡 Разбудить, 🔒 Блокировать</i>); для Windows (<i>Экран ВЫКЛ, Заблокировать ПК, Mute, Диспетчер задач</i>).</li></ul>
+  <h3>Вкладка «🖥️ Поделиться этим ПК (хост + QR-код)»</h3>
+  <ol class="steps"><li>Укажите IP привязки (по умолчанию <code>0.0.0.0</code>) и HTTP-порт (по умолчанию <code>8766</code>).</li><li>Проверьте или сгенерируйте секретный <b>Токен</b> и отметьте нужные службы: <b>LAN-маяк</b>, <b>Cloudflare Tunnel</b>, <b>Автозапуск Windows</b>, <b>Сворачивать в трей</b>.</li><li>Нажмите <b>▶ START Host</b> (и один раз <b>Firewall</b> для открытия порта в частной сети).</li><li>Отсканируйте <b>QR-код</b> справа (действует 10 минут) через AC Mirror на Android или скопируйте ссылку кнопкой <b>📋</b>. Кнопка <b>🔑 Новый токен + QR</b> мгновенно отзывает старые подключения.</li></ol>
+</div>
+
+<h2 id="android"><span class="n">04</span>Приложение для Android — Рабочий стол и Режим сервера</h2>
+<div class="card">
+  <h3>Верхняя панель</h3>
+  <ul><li>Мгновенный выбор языка (EN / PL / RU / 中文), включая сканер QR и уведомление фоновой службы.</li><li>Индикатор <b>Сервер: ВЫКЛ / :8766</b> — нажатие сразу открывает вкладку настройки сервера.</li></ul>
+  <h3>Вкладка «🖥️ Рабочий стол и устройства»</h3>
+  <ul><li><b>Сохранённые устройства:</b> нажмите на карточку для выбора; <b>▶</b> — полный экран, <b>⚙</b> — изменить, <b>✕</b> — удалить.</li><li><b>📷 Сканировать QR-код:</b> локальный сканер ML Kit на устройстве (камера не передаёт данные в сеть).</li><li><b>Быстрый просмотр и тачпад:</b> превью / <i>Live ВКЛ</i>, мини-тачпад с кнопками ЛКМ/ПКМ/Scroll и отправка текста без перехода в полный экран.</li></ul>
+  <h3>Полноэкранный рабочий стол — режимы и жесты</h3>
+  <table>
+    <thead><tr><th>Действие / Жест</th><th>🖱 Trackpad</th><th>👆 Touch</th><th>▣ Touchpad-Only</th></tr></thead>
+    <tbody><tr><td><b>Движение курсора</b></td><td>Свайп одним пальцем двигает экранный курсор</td><td>Курсор прыгает в точку касания</td><td>Относительное движение без видео (0 МБ трафика)</td></tr><tr><td><b>Левый клик / Касание</b></td><td>Короткое касание (тап)</td><td>Касание нужной точки на экране</td><td>Короткое касание</td></tr><tr><td><b>Правый клик (ПКМ) / Долгое нажатие</b></td><td>Кнопка <code>ПКМ</code> на панели, удержание ~0,5 с или тап 2 пальцами</td><td>Удержание ~0,5 с, кнопка <code>ПКМ</code> + тап или 2 пальца</td><td>Кнопка <code>ПКМ</code>, удержание или 2 пальца</td></tr><tr><td><b>Перетаскивание окон / Свайп</b></td><td>Кнопка <code>✋ Захват</code> или тап + свайп</td><td>Провести одним пальцем по экрану</td><td>Тап + свайп</td></tr><tr><td><b>Прокрутка (Scroll)</b></td><td>Два пальца вверх/вниз или кнопки <code>Scroll ▲▼◀▶</code></td><td>Два пальца вверх/вниз</td><td>Два пальца вверх/вниз</td></tr><tr><td><b>Масштаб (Zoom)</b></td><td>Разведение / сведение двух пальцев</td><td>Разведение / сведение двух пальцев</td><td>—</td></tr></tbody>
+  </table>
+  <p><b>Скрываемая панель инструментов (кнопка ☰):</b> смена режима управления, экранная клавиатура (<code>⌨</code>), захват окна (<code>✋</code>), вписывание экрана (<code>⤢</code>), качество (LITE/SD/HD/FHD), лимит FPS (Std/10/14/30), поток <code>⚡ MJPEG</code> / <code>🖼 JPEG</code>, ориентация (<code>⟳</code>) и масштаб панели (<code>A−/A+</code>).</p>
+  <h3>Вкладка «📱 Режим сервера (хост)» — телефон как сервер</h3>
+  <ol class="steps"><li>Нажмите <b>♿ Включить спец. возможности</b> и активируйте службу <i>AC Mirror — Удалённое управление</i> (позволяет выполнять касания, свайпы, ввод текста и системные кнопки без root-прав).</li><li>Нажмите <b>▶ Запустить сервер + экран</b> и подтвердите системный запрос на запись экрана (<code>MediaProjection</code>).</li><li>Отсканируйте <b>QR-код</b> с экрана телефона планшетом либо нажмите <b>📋 Копировать адрес сопряжения</b> и вставьте его в AC Mirror на Windows.</li></ol>
+  <div class="warn"><b>Android 13 / 14 / 15+ (Xiaomi HyperOS, MIUI, Samsung One UI):</b> если переключатель спец. возможностей недоступен («Ограниченные настройки»), нажмите в AC Mirror <b>ℹ Настройки приложения</b> → меню <b>⋮</b> → <b>Разрешить ограниченные настройки</b>, затем вернитесь и включите службу AC Mirror.</div>
+</div>
+
+<h2 id="scenarios"><span class="n">05</span>Сценарии использования — 7 практических примеров</h2>
+<p>Готовые пошаговые сценарии, показывающие, как использовать двусторонние возможности AC Mirror дома, в работе и в поездках.</p>
+<div class="scenario-grid">
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#01</span>
+            <h3 class="sc-title">Управление домашним ПК с планшета на диване (Мультимедиа и ТВ)</h3>
+          </div>
+          <p class="sc-goal">Удобное управление компьютером, подключённым к монитору или телевизору, не вставая с дивана.</p>
+          <ol class="sc-steps"><li>На ПК откройте <i>Поделиться этим ПК</i> и нажмите <b>▶ START Host</b>.</li><li>На планшете нажмите <b>📷 Сканировать QR-код</b>, наведите камеру на монитор ПК и нажмите <b>▶</b>.</li><li>Используйте режим <b>🖱 Трекпад</b> и зум двумя пальцами, а перед сном выключите монитор кнопкой <b>Экран ВЫКЛ</b>.</li></ol>
+          <div class="sc-tip">💡 На старых планшетах выберите качество SD и 14 к/с — процессор не будет перегружаться, а отклик станет мгновенным.</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#02</span>
+            <h3 class="sc-title">Старый смартфон из ящика как домашний сервер 24/7</h3>
+          </div>
+          <p class="sc-goal">Превращение запасного Android-смартфона на зарядке в круглосуточный узел (чтение SMS/2FA, умный дом, мессенджеры, тестирование).</p>
+          <ol class="sc-steps"><li>Установите APK на старый телефон и отключите энергосбережение для AC Mirror и Tailscale.</li><li>Включите <b>♿ Спец. возможности</b> и нажмите <b>▶ Запустить сервер + экран</b>.</li><li>Вставьте скопированный адрес сопряжения на ПК в Windows (<b>📋 Вставить QR-код / URI</b>) и управляйте телефоном мышью в отдельном окне. Используйте <b>🔒 Блокировать</b> и <b>💡 Разбудить</b> по мере необходимости.</li></ol>
+          <div class="sc-tip">💡 В панели управления Tailscale включите «Disable key expiry» для телефона-сервера, чтобы ключ авторизации не истекал.</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#03</span>
+            <h3 class="sc-title">Один планшет как Центр управления всеми устройствами</h3>
+          </div>
+          <p class="sc-goal">Мгновенное переключение между рабочим ПК, ноутбуком и несколькими телефонами-серверами с одного экрана планшета.</p>
+          <ol class="sc-steps"><li>Поочерёдно отсканируйте с планшета QR-коды ваших компьютеров Windows и телефонов в режиме сервера.</li><li>На вкладке <b>🖥️ Рабочий стол и устройства</b> появятся карточки со значками 🖥️ (Windows) и 📱 (Android).</li><li>Нажмите <b>▶</b> на любой карточке — панель быстрых клавиш сама перестроится под Windows или Android.</li></ol>
+          <div class="sc-tip">💡 Задавайте понятные имена хостам (например, «ПК Кабинет», «Телефон Шлюз») перед созданием QR-кода.</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#04</span>
+            <h3 class="sc-title">Безопасный доступ в поездках (Авто: LAN → Tailscale)</h3>
+          </div>
+          <p class="sc-goal">Подключение к домашнему ПК или телефону-серверу из отеля, офиса или через мобильную сеть 4G/5G без настройки роутера.</p>
+          <ol class="sc-steps"><li>Войдите в один аккаунт Tailscale на всех устройствах и выполните сопряжение по QR-коду (режим установится в <b>Авто</b>).</li><li>Дома AC Mirror автоматически работает напрямую через локальный Wi-Fi с минимальной задержкой.</li><li>Вне дома приложение прозрачно переключается на защищённый маршрут <code>100.x.y.z</code> Tailscale без ручной перенастройки.</li></ol>
+          <div class="sc-tip">💡 В мобильной сети выберите качество LITE + 10 к/с или режим 🖼 JPEG для экономии трафика.</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#05</span>
+            <h3 class="sc-title">Гостевой / экстренный доступ (Cloudflare Tunnel + Браузер)</h3>
+          </div>
+          <p class="sc-goal">Доступ к ПК Windows с чужого устройства, где нельзя установить Tailscale или клиентское приложение.</p>
+          <ol class="sc-steps"><li>На вкладке хоста в Windows отметьте <b>Cloudflare Tunnel</b> и запустите хост — программа автоматически создаст публичный HTTPS-адрес <code>https://...trycloudflare.com</code>.</li><li>Отсканируйте обновлённый QR-код или просто откройте полученный URL в любом веб-браузере.</li><li>Введите секретный токен в браузере для мгновенного доступа к экрану.</li></ol>
+          <div class="sc-tip">💡 После завершения сеанса отключите туннель и нажмите «🔑 Новый токен + QR», чтобы закрыть временный доступ.</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#06</span>
+            <h3 class="sc-title">Беспроводной тачпад и панель макросов у монитора (Только тачпад)</h3>
+          </div>
+          <p class="sc-goal">Использование телефона или планшета как беспроводного трекпада и панели горячих клавиш прямо перед монитором или ТВ.</p>
+          <ol class="sc-steps"><li>Подключитесь к ПК Windows и откройте полноэкранный режим (<b>▶</b>).</li><li>Переключите режим на панели инструментов в <b>▣ Только тачпад</b>.</li><li>Передача видео полностью отключается (нулевая нагрузка на сеть и батарею), а экран превращается в точный тачпад с ПКМ, прокруткой двумя пальцами и кнопками <code>Ctrl+C/V</code>, <code>Alt+Tab</code>, <code>Win+D</code>, <code>Диспетчер задач</code>.</li></ol>
+          <div class="sc-tip">💡 Кнопками A+ / A− увеличьте размер панели клавиш, превратив смартфон в настольный пульт быстрых команд.</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#07</span>
+            <h3 class="sc-title">Удалённая помощь близким и тестирование приложений без USB-кабеля</h3>
+          </div>
+          <p class="sc-goal">Помощь родственникам с настройкой телефона/ПК на расстоянии или проверка мобильных приложений без подключения по ADB.</p>
+          <ol class="sc-steps"><li>Попросите собеседника включить Режим сервера (Android) или Хост (Windows) и прислать скопированный адрес сопряжения (<b>📋 Копировать адрес сопряжения</b>) в мессенджере.</li><li>Нажмите <b>📋 Вставить QR-код / URI</b> в своём AC Mirror и помогите решить задачу на живом экране.</li><li>По окончании собеседник нажимает <b>⏹ Остановить</b> и <b>🔑 Создать новый токен</b> — повторное подключение без его ведома невозможно.</li></ol>
+          <div class="sc-tip">💡 Ссылка сопряжения автоматически истекает через 10 минут, поэтому старая ссылка в переписке станет недействительной.</div>
+        </article>
+        </div>
+
+<h2 id="checklist"><span class="n">06</span>Интерактивный чек-лист первого запуска</h2>
+<div class="card">
+  <div class="toolbar">
+    <button class="btn" id="chkReset" type="button">↻ Сбросить отметки</button>
+    <button class="btn" onclick="window.print()" type="button">🖨 Печать / PDF</button>
+    <span class="progress-pill" id="chkProgress">0 / 0</span>
+  </div>
+  <ul class="chk-list"><li><input type="checkbox"><span>Запущен AC Mirror на Windows и открыт порт 8766 кнопкой Firewall.</span></li><li><input type="checkbox"><span>Установлен AC_Mirror_v.1.3.1.apk на телефон и/или планшет Android.</span></li><li><input type="checkbox"><span>(Необязательно) Установлен Tailscale на все устройства под одним аккаунтом.</span></li><li><input type="checkbox"><span>На телефоне-сервере включена служба «AC Mirror — Удалённое управление» в Спец. возможностях.</span></li><li><input type="checkbox"><span>Отключена оптимизация батареи для AC Mirror (и Tailscale) на телефоне-сервере.</span></li><li><input type="checkbox"><span>Устройства сопряжены по QR-коду, проверены правый клик (ПКМ) и жесты.</span></li></ul>
+</div>
+
+<h2 id="troubleshooting"><span class="n">07</span>Решение проблем (FAQ)</h2>
+<table>
+  <thead><tr><th>Симптом / Сообщение</th><th>Причина и решение</th></tr></thead>
+  <tbody><tr><td><b>«Неверный токен (401)» / «Отклонено»</b></td><td>На хосте был создан новый токен. Обновите и отсканируйте новый QR-код или введите актуальный токен.</td></tr><tr><td><b>«Срок действия кода истёк»</b></td><td>В целях безопасности QR-код действует 10 минут. Нажмите <b>↻ Обновить QR-код</b> на хосте и повторите сканирование.</td></tr><tr><td><b>Чёрный экран / нет картинки с телефона</b></td><td>После перезагрузки или старта сервера Android требует подтвердить захват экрана. Нажмите на телефоне <b>▶ Запустить сервер + экран</b> и подтвердите запрос.</td></tr><tr><td><b>Экран телефона виден, но нажатия не работают</b></td><td>Служба спец. возможностей выключена или остановлена системой энергосбережения. Включите <i>AC Mirror — Удалённое управление</i> (при необходимости перезапустите переключатель) и снимите ограничения батареи.</td></tr><tr><td><b>Переключатель спец. возможностей заблокирован (Android 13+)</b></td><td>Нажмите на вкладке сервера <b>ℹ Настройки приложения</b> → меню <b>⋮</b> → <b>Разрешить ограниченные настройки</b>.</td></tr><tr><td><b>Не находит устройства через «Найти в LAN»</b></td><td>Проверьте, что оба устройства подключены к одной сети Wi-Fi (без гостевой изоляции клиентов), и нажмите кнопку <b>Firewall</b> на Windows.</td></tr><tr><td><b>Изображение рывками при слабой связи</b></td><td>Переключите качество на <b>LITE</b> или <b>SD</b>, ограничьте частоту до <b>10–14 к/с</b> или выберите режим <b>🖼 JPEG</b>.</td></tr></tbody>
+</table>
+
+<h2 id="security"><span class="n">08</span>Безопасность, лицензия и поддержка</h2>
+<div class="card">
+  <ul><li><b>Защита токеном (сравнение за постоянное время):</b> каждый запрос кадра, потока и управления проверяет заголовок <code>X-AC-Token</code>. Никогда не публикуйте скриншоты активного QR-кода или токена.</li><li><b>Приватность камеры:</b> сканер QR на Android работает полностью локально через ML Kit на устройстве.</li><li><b>Мгновенный отзыв доступа:</b> генерация нового токена сразу отключает все ранее сопряжённые устройства.</li></ul>
+  <div class="rule"><b>Лицензия ПО:</b> AC Mirror распространяется с открытым исходным кодом по <b>Некоммерческой лицензии Aquarius Codex</b> (<a href="../LICENSE">LICENSE</a>) — бесплатно для личного, домашнего и образовательного использования. Коммерческое использование требует отдельной лицензии (<code>contact@aquariuscodex.com</code>).</div>
+  
+    <div class="community-links">
+      <a class="comm-btn" href="https://aquariuscodex.com" target="_blank" rel="noopener">🌐 Сайт: aquariuscodex.com</a>
+      <a class="comm-btn" href="https://www.tiktok.com/@jogin87" target="_blank" rel="noopener">🎵 TikTok: @jogin87</a>
+      <a class="comm-btn" href="https://www.facebook.com/profile.php?id=100024754463985" target="_blank" rel="noopener">📘 Facebook</a>
+      <a class="comm-btn kofi" href="https://ko-fi.com/jogin87" target="_blank" rel="noopener">☕ Поддержать на Ko-fi: ko-fi.com/jogin87</a>
+    </div>
+    
+</div>
+
+</main>
+
+<footer>
+  AC Mirror v1.3.1 · Copyright &copy; 2026 Michał Chałupczak (@jogin87) · Aquarius Codex · <a href="../LICENSE">Non-Commercial License</a> · <a href="../THIRD_PARTY_LICENSES">Third-Party Licenses</a>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'ac_mirror_guide_chk_' + document.documentElement.lang;
+  var items = document.querySelectorAll('.chk-list li');
+  var pill = document.getElementById('chkProgress');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  function update(){
+    var done = 0;
+    items.forEach(function(li, idx){
+      var cb = li.querySelector('input');
+      if(cb.checked){ li.classList.add('done'); done++; }
+      else { li.classList.remove('done'); }
+      saved[idx] = cb.checked;
+    });
+    if(pill) pill.textContent = done + ' / ' + items.length;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+  }
+  items.forEach(function(li, idx){
+    var cb = li.querySelector('input');
+    if(saved[idx]) cb.checked = true;
+    li.addEventListener('click', function(e){
+      if(e.target !== cb) cb.checked = !cb.checked;
+      update();
+    });
+  });
+  var resetBtn = document.getElementById('chkReset');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      items.forEach(function(li){ li.querySelector('input').checked = false; });
+      update();
+    });
+  }
+  update();
+})();
+</script>
+
+</body>
+</html>

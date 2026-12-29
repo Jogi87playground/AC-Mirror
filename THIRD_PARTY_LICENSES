@@ -1,0 +1,209 @@
+THIRD-PARTY OPEN-SOURCE LICENSES — AC MIRROR (AQUARIUS CODEX)
+============================================================================
+
+AC Mirror incorporates, links against, or interacts with the following
+third-party open-source libraries and tools. Each component remains subject
+to its respective license terms listed below.
+
+First-party modules (including the Windows GDI+/SendInput server, Android
+HTTP/1.1 Keep-Alive server, Accessibility gesture dispatcher, and the embedded
+ISO/IEC 18004 QR encoder in app/src/main/assets/ui/qr_encoder.js) are original
+works governed by the root LICENSE file.
+
+SUMMARY OF COMPONENTS
+---------------------
+ 1. Pillow (PIL Fork)          — MIT-CMU License
+ 2. Segno                      — BSD 3-Clause License
+ 3. Python Runtime & Tcl/Tk    — PSF License Version 2 & Tcl/Tk BSD-style License
+ 4. PyInstaller                — GPLv2+ with PyInstaller Bootloader Exception
+ 5. AndroidX Jetpack Libraries — Apache License 2.0
+ 6. Kotlin Standard Library    — Apache License 2.0
+ 7. Google ML Kit Barcode Scan — Google APIs Terms of Service / Android SDK Terms
+ 8. Gradle Wrapper             — Apache License 2.0
+ 9. cloudflared (optional CLI) — Apache License 2.0
+10. pytest & JUnit 4 (tests)   — MIT License & Eclipse Public License 1.0
+
+
+----------------------------------------------------------------------------
+1. Pillow (PIL Fork) — MIT-CMU License
+   Repository: https://github.com/python-pillow/Pillow
+   The Python Imaging Library (PIL) is:
+     Copyright (c) 1997-2011 by Secret Labs AB
+     Copyright (c) 1995-2011 by Fredrik Lundh and contributors
+   Pillow is:
+     Copyright (c) 2010-present by Jeffrey 'Alex' Clark and contributors
+----------------------------------------------------------------------------
+Permission to use, copy, modify and distribute this software and its
+documentation for any purpose and without fee is hereby granted, provided
+that the above copyright notice appears in all copies, and that both that
+copyright notice and this permission notice appear in supporting
+documentation, and that the name of Secret Labs AB or the author not be used
+in advertising or publicity pertaining to distribution of the software
+without specific, written prior permission.
+
+SECRET LABS AB AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS.
+IN NO EVENT SHALL SECRET LABS AB OR THE AUTHOR BE LIABLE FOR ANY SPECIAL,
+INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE
+OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+
+----------------------------------------------------------------------------
+2. Segno (QR Code Generator for Python) — BSD 3-Clause License
+   Repository: https://github.com/heuer/segno
+   Copyright (c) 2016-present by Lars Heuer
+----------------------------------------------------------------------------
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+
+----------------------------------------------------------------------------
+3. Python Runtime & Tkinter (Tcl/Tk) — PSF License v2 & Tcl/Tk BSD-style
+   Website:    https://www.python.org/ / https://www.tcl.tk/
+   Copyright (c) 2001-present Python Software Foundation. All Rights Reserved.
+   Copyright (c) Regents of the University of California, Sun Microsystems,
+                 Inc., Scriptics Corporation, and other parties.
+----------------------------------------------------------------------------
+When AC Mirror for Windows is built into a standalone executable (AC Mirror.exe),
+parts of the CPython standard library and Tcl/Tk runtime are bundled under the
+Python Software Foundation License Version 2 (https://docs.python.org/3/license.html)
+and the permissive BSD-style Tcl/Tk License (https://www.tcl.tk/software/tcltk/license.html).
+
+
+----------------------------------------------------------------------------
+4. PyInstaller (Build Tool & Standalone Bootloader) — GPLv2+ with Exception
+   Website:    https://pyinstaller.org/
+   Repository: https://github.com/pyinstaller/pyinstaller
+   Copyright (c) 2010-present, PyInstaller Development Team
+   Copyright (c) 2005-2009, Giovanni Bajo
+----------------------------------------------------------------------------
+PyInstaller is licensed under the GNU General Public License v2.0 or later
+WITH a special Bootloader Exception granting permission to bundle, link, and
+distribute unmodified binary bootloaders with proprietary, commercial, or
+non-commercial applications without subjecting the bundled application code
+to the GPL:
+    "In addition to the permissions in the GNU General Public License, the
+    authors give you unlimited permission to link or embed compiled bootloader
+    and related files into combinations with other programs, and to distribute
+    those combinations without any restriction coming from the use of those
+    files."
+Full license text: https://github.com/pyinstaller/pyinstaller/blob/develop/COPYING.txt
+
+
+----------------------------------------------------------------------------
+5. AndroidX Jetpack Libraries (CameraX & Activity) — Apache License 2.0
+   Artifacts:  androidx.camera:camera-core:1.3.4
+               androidx.camera:camera-camera2:1.3.4
+               androidx.camera:camera-lifecycle:1.3.4
+               androidx.camera:camera-view:1.3.4
+               androidx.activity:activity:1.9.3
+   Source:     https://android.googlesource.com/platform/frameworks/support/
+   Copyright (c) The Android Open Source Project
+----------------------------------------------------------------------------
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use these files except in compliance with the License.
+You may obtain a copy of the License at:
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+----------------------------------------------------------------------------
+6. Kotlin Standard Library — Apache License 2.0
+   Artifact:   org.jetbrains.kotlin:kotlin-stdlib
+   Repository: https://github.com/JetBrains/kotlin
+   Copyright (c) 2010-present JetBrains s.r.o. and Kotlin Programming Language contributors
+----------------------------------------------------------------------------
+Licensed under the Apache License, Version 2.0 (same terms as Section 5 above;
+https://www.apache.org/licenses/LICENSE-2.0).
+
+
+----------------------------------------------------------------------------
+7. Google ML Kit Barcode Scanning — Google APIs Terms of Service
+   Artifact:   com.google.mlkit:barcode-scanning:17.2.0
+   Website:    https://developers.google.com/ml-kit/vision/barcode-scanning
+   Copyright (c) Google LLC
+----------------------------------------------------------------------------
+Used exclusively on-device in the Android app (QrScannerActivity.kt) to scan
+local pairing QR codes without transmitting camera frames over the network.
+Governed by the Google APIs Terms of Service and ML Kit Terms:
+    https://developers.google.com/terms
+    https://developers.google.com/ml-kit/terms
+
+
+----------------------------------------------------------------------------
+8. Gradle Wrapper — Apache License 2.0
+   Location:   gradlew, gradlew.bat, gradle/wrapper/
+   Repository: https://github.com/gradle/gradle
+   Copyright (c) Gradle Inc. and contributors
+----------------------------------------------------------------------------
+Licensed under the Apache License, Version 2.0 (same terms as Section 5 above;
+https://www.apache.org/licenses/LICENSE-2.0).
+
+
+----------------------------------------------------------------------------
+9. cloudflared (optional Cloudflare Quick Tunnel CLI) — Apache License 2.0
+   Repository: https://github.com/cloudflare/cloudflared
+   Copyright (c) Cloudflare, Inc.
+----------------------------------------------------------------------------
+cloudflared is NOT bundled in this repository, the Android APK, or AC Mirror.exe.
+If the user explicitly enables the optional "Cloudflare Tunnel" feature on
+Windows, server/cloudflared_bridge.py downloads the official release binary
+directly from GitHub and invokes it as an external subprocess.
+Licensed under the Apache License, Version 2.0 (same terms as Section 5 above;
+https://www.apache.org/licenses/LICENSE-2.0).
+Use of Cloudflare Quick Tunnels (*.trycloudflare.com) is subject to Cloudflare's
+Terms of Service: https://www.cloudflare.com/terms/
+
+
+----------------------------------------------------------------------------
+10. Automated Testing Frameworks (Development Only)
+----------------------------------------------------------------------------
+The following packages are used strictly for running automated unit tests during
+development and are NOT bundled in AC Mirror.exe or the Android APK:
+
+  - pytest — MIT License
+    Repository: https://github.com/pytest-dev/pytest
+    Copyright (c) Holger Krekel and pytest-dev team
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED.
+
+  - JUnit 4 (junit:junit:4.13.2) — Eclipse Public License 1.0 (EPL-1.0)
+    Repository: https://github.com/junit-team/junit4
+    License:    https://www.eclipse.org/legal/epl-v10.html

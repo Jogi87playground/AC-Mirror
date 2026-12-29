@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AC Mirror</string>
+    <string name="accessibility_service_label">AC Mirror — Remote control</string>
+    <string name="accessibility_service_desc">Lets you remotely tap, swipe, type text and use navigation buttons on this device from a Windows PC or a tablet via AC Mirror.</string>
+</resources>

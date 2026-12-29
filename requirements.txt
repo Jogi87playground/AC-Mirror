@@ -1,0 +1,4 @@
+Pillow>=10.0.0
+segno>=1.6.0
+pyinstaller>=6.0.0
+pytest>=8.0.0

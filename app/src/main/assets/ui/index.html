@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>AC Mirror</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="AC Mirror">
+      <div>
+        <div class="brand-title">AC Mirror</div>
+        <div class="brand-sub" id="activeDeviceLabel">Wybierz urządzenie lub włącz Tryb Serwera</div>
+      </div>
+    </div>
+    <div class="top-acts">
+      <select class="lang-select" id="langSelectTop" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="pl">PL</option>
+        <option value="ru">RU</option>
+        <option value="zh">中文</option>
+      </select>
+      <div class="host-pill support-pill" id="supportBtn">❤ Wsparcie</div>
+      <div class="host-pill" id="hostStatusPill">Serwer: OFF</div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="navTabs">
+    <div class="nav-tab active" data-tab="panel-desktop">🖥️ Pulpit i Urządzenia</div>
+    <div class="nav-tab" data-tab="panel-host">📱 Tryb Serwera (Host)</div>
+    <div class="nav-tab" data-tab="panel-conn">📡 Połączenie</div>
+  </nav>
+
+  <main class="content">
+
+    <!-- ================= TAB 1: PULPIT I URZADZENIA ================= -->
+    <section class="tab-panel active" id="panel-desktop">
+      <div class="section-title">Zapisane urządzenia (PC i Telefony)</div>
+      <div class="card">
+        <div class="dev-list" id="devicesList"></div>
+        <div class="row-btns" style="margin-top:10px">
+          <div class="btn cyan block" id="quickQrBtn">📷 Skanuj kod QR</div>
+          <div class="btn block" id="quickAddBtn">➕ Dodaj / Edytuj</div>
+        </div>
+      </div>
+
+      <div class="section-title">Szybki podgląd aktywnego urządzenia</div>
+      <div class="card">
+        <div class="screen-wrap" id="screenWrap">
+          <div class="placeholder" id="screenPlaceholder">Dotknij „Pełny ekran” lub „Odśwież”, aby połączyć się z wybranym urządzeniem</div>
+          <img id="screenImg" alt="" style="display:none">
+        </div>
+        <div class="row-btns">
+          <div class="btn" id="screenRefreshBtn">Odśwież</div>
+          <div class="btn gold" id="screenLiveBtn">Live OFF</div>
+          <div class="btn cyan block" id="screenFullBtn">⛶ Pełny ekran</div>
+        </div>
+      </div>
+
+      <div class="section-title">Touchpad i kliknięcia</div>
+      <div class="card">
+        <div class="touchpad" id="touchpad">Przesuń = kursor · tap = LPM · przytrzymaj / 2 palce = PPM</div>
+        <div class="row-btns">
+          <div class="btn gold block" id="tpadLpm">LPM</div>
+          <div class="btn gold block" id="tpadPpm">PPM</div>
+          <div class="btn" id="tpadScrollUp">Scroll ▲</div>
+          <div class="btn" id="tpadScrollDown">Scroll ▼</div>
+        </div>
+      </div>
+
+      <div class="section-title">Tekst i szybkie klawisze</div>
+      <div class="card">
+        <input class="field" id="pcTextInput" placeholder="Tekst do wpisania na zdalnym urządzeniu...">
+        <div class="row-btns">
+          <div class="btn block" id="pcTypeBtn">Tylko wpisz</div>
+          <div class="btn cyan block" id="pcTypeEnterBtn">Wpisz + Enter</div>
+        </div>
+        <div class="row-btns" id="quickKeysWin">
+          <div class="btn gold" id="keyEnter">Enter</div>
+          <div class="btn gold" id="keyEsc">Esc</div>
+          <div class="btn gold" id="keyBksp">Bksp</div>
+          <div class="btn gold" id="keyAltTab">Alt+Tab</div>
+          <div class="btn" id="sysVolDown">Vol −</div>
+          <div class="btn" id="sysMute">Mute</div>
+          <div class="btn" id="sysVolUp">Vol +</div>
+          <div class="btn red" id="sysMonitorOff">Ekran OFF</div>
+          <div class="btn red" id="sysLockPc">Zablokuj</div>
+        </div>
+        <div class="row-btns" id="quickKeysAndroid" style="display:none">
+          <div class="btn cyan" id="andBack">◀ Wstecz</div>
+          <div class="btn cyan" id="andHome">⬤ Home</div>
+          <div class="btn cyan" id="andRecents">▢ Ostatnie</div>
+          <div class="btn" id="andNotif">🔔 Powiadom.</div>
+          <div class="btn gold" id="andWake">💡 Wybudź</div>
+          <div class="btn red" id="andLock">🔒 Zablokuj</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: TRYB SERWERA (ANDROID HOST) ================= -->
+    <section class="tab-panel" id="panel-host">
+      <div class="section-title">Udostępnij ten telefon / tablet (Tryb Serwera)</div>
+      <div class="card">
+        <div class="hint" style="margin-bottom:8px">
+          Włącz Tryb Serwera, aby móc podglądać i sterować tym telefonem z komputera Windows (AC Mirror) lub z tabletu.
+        </div>
+        <div class="row">
+          <div class="label">Status serwera</div>
+          <span class="badge off" id="hostRunBadge">Zatrzymany</span>
+        </div>
+        <div class="row">
+          <div class="label">Przechwytywanie ekranu</div>
+          <span class="badge off" id="hostProjBadge">Nieaktywne</span>
+        </div>
+        <div class="row">
+          <div class="label">Zdalne sterowanie (Ułatwienia dostępu)</div>
+          <span class="badge warn" id="hostAccBadge">Wyłączone</span>
+        </div>
+        <div class="row-btns" style="margin-top:10px">
+          <div class="btn green block" id="hostStartBtn">▶ Uruchom Serwer + Ekran</div>
+          <div class="btn red block" id="hostStopBtn">⏹ Zatrzymaj</div>
+        </div>
+        <div class="row-btns">
+          <div class="btn gold block" id="hostAccBtn">♿ Włącz Ułatwienia dostępu (sterowanie dotykiem)</div>
+        </div>
+        <div class="row-btns">
+          <div class="btn block" id="hostAppInfoBtn">ℹ Ustawienia aplikacji (Android 13+: Ograniczone ustawienia)</div>
+        </div>
+        <div class="hint">
+          Na Androidzie 13+ (Xiaomi/Samsung), jeśli przełącznik Ułatwień dostępu jest zablokowany: otwórz „Ustawienia aplikacji” → menu ⋮ (lub na dole) → „Zezwól na ograniczone ustawienia”, a potem włącz AC Mirror w Ułatwieniach dostępu.
+        </div>
+      </div>
+
+      <div class="section-title">Kod QR tego telefonu (zeskanuj z tabletu lub wklej w Windows)</div>
+      <div class="card">
+        <div class="qr-box">
+          <div id="hostQrSvg"></div>
+          <div class="hint" id="hostQrInfo" style="margin-top:8px;text-align:center">—</div>
+        </div>
+        <div class="row-btns">
+          <div class="btn cyan block" id="hostCopyUriBtn">📋 Kopiuj adres parowania</div>
+          <div class="btn block" id="hostRefreshQrBtn">↻ Odśwież QR</div>
+        </div>
+        <div class="row-btns">
+          <div class="btn gold block" id="hostRotateTokBtn">🔑 Wygeneruj nowy token</div>
+        </div>
+      </div>
+
+      <div class="section-title">Konfiguracja serwera Android</div>
+      <div class="card">
+        <div class="label">Nazwa tego urządzenia</div>
+        <input class="field" id="hostNameInput" placeholder="np. Telefon-Serwer">
+        <div class="label">Port HTTP</div>
+        <input class="field" id="hostPortInput" type="number" value="8766">
+        <div class="label">Adresy sieciowe (auto-wykryte)</div>
+        <div class="hint" id="hostIpsHint">—</div>
+        <div class="label" style="margin-top:8px">Własny tunel HTTPS (opcjonalnie, np. z Termux)</div>
+        <input class="field" id="hostTunnelInput" placeholder="https://... (puste przy Tailscale)">
+        <div class="row-btns">
+          <div class="btn green block" id="hostSaveCfgBtn">💾 Zapisz ustawienia serwera</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: POLACZENIE I USTAWIENIA ================= -->
+    <section class="tab-panel" id="panel-conn">
+      <div class="section-title">Konfiguracja połączenia (jak AC Remote Host)</div>
+      <div class="card">
+        <div class="label">Nazwa urządzenia</div>
+        <input class="field" id="connName" placeholder="np. PC Dom lub Telefon-Serwer">
+        <div class="label">Typ urządzenia docelowego</div>
+        <select class="field" id="connDeviceType">
+          <option value="windows">🖥️ Komputer Windows (AC Mirror / AC Remote Host)</option>
+          <option value="android">📱 Telefon / Tablet Android (AC Mirror Host)</option>
+        </select>
+        <div class="label">Tryb połączenia</div>
+        <select class="field" id="connMode">
+          <option value="auto">Auto (LAN → Tailscale → Tunel)</option>
+          <option value="lan">LAN / Tailscale IP</option>
+          <option value="tunnel">Cloudflare Tunnel</option>
+        </select>
+        <div class="label">IP serwera (LAN)</div>
+        <input class="field" id="connIp" placeholder="192.168.1.100">
+        <div class="label">Port HTTP</div>
+        <input class="field" id="connPort" placeholder="8766" value="8766">
+        <div class="label">Tailscale IP:port (zdalny dostęp z każdego miejsca)</div>
+        <input class="field" id="connTailscale" placeholder="100.64.x.y:8766">
+        <div class="label">URL tunelu Cloudflare (opcjonalnie)</div>
+        <input class="field" id="connTunnel" placeholder="https://...trycloudflare.com">
+        <div class="label">Token (X-AC-Token)</div>
+        <input class="field" id="connToken" type="password" placeholder="acm-... lub ac-..." autocomplete="off">
+
+        <div class="row-btns" style="margin-top:10px">
+          <div class="btn green block" id="connSaveBtn">💾 Zapisz urządzenie i połącz</div>
+        </div>
+        <div class="row-btns">
+          <div class="btn cyan block" id="connQrBtn">📷 Połącz przez kod QR</div>
+          <div class="btn block" id="connDiscoverBtn">🔎 Znajdź w LAN</div>
+        </div>
+        <div class="row-btns">
+          <div class="btn gold block" id="connTestBtn">🔌 Testuj połączenie</div>
+        </div>
+
+        <div class="label" style="margin-top:8px">Wklej adres parowania (acmirror:// lub acalex://)</div>
+        <input class="field" id="connPairPaste" placeholder="acmirror://pair?d=... lub acalex://pair?d=...">
+        <div class="row-btns">
+          <div class="btn block" id="connPairApplyBtn">Wczytaj z adresu parowania</div>
+        </div>
+        <div class="hint" id="connStatus">Gotowy</div>
+      </div>
+
+      <div class="section-title">Sterowanie pulpitem zdalnym</div>
+      <div class="card">
+        <div class="label">Tryb sterowania</div>
+        <div class="ui-chips" id="ctrlModeChips">
+          <div class="ui-chip" data-mode="trackpad">🖱 Trackpad</div>
+          <div class="ui-chip" data-mode="touch">👆 Dotyk</div>
+          <div class="ui-chip" data-mode="pad">▣ Sam touchpad</div>
+        </div>
+        <div class="hint">Trackpad: kursor na ekranie, PPM = od razu prawy klik / przytrzymanie / 2 palce. Dotyk: klik w dotknięte miejsce, przytrzymaj = PPM (na Androidzie = długie naciśnięcie).</div>
+
+        <div class="label" style="margin-top:10px">Jakość obrazu (dla starszego tabletu: LITE lub SD)</div>
+        <div class="ui-chips" id="rdQualityChips">
+          <div class="ui-chip" data-quality="LITE">LITE (720p)</div>
+          <div class="ui-chip" data-quality="SD">SD (960p)</div>
+          <div class="ui-chip" data-quality="HD">HD (1440p)</div>
+          <div class="ui-chip" data-quality="FHD">FHD (1920p)</div>
+        </div>
+
+        <div class="label" style="margin-top:10px">Limit klatek na sekundę (FPS)</div>
+        <div class="ui-chips" id="rdFpsChips">
+          <div class="ui-chip" data-fps="auto">Standard</div>
+          <div class="ui-chip" data-fps="10">10 kl/s · Eko</div>
+          <div class="ui-chip" data-fps="14">14 kl/s</div>
+          <div class="ui-chip" data-fps="30">30 kl/s · Max</div>
+        </div>
+        <div class="hint">Na starszym tablecie ustawienie 10 lub 14 kl/s daje procesorowi oddech i eliminuje mulenie dotyku.</div>
+
+        <div class="label" style="margin-top:10px">Tryb transmisji obrazu</div>
+        <div class="ui-chips" id="rdStreamChips">
+          <div class="ui-chip" data-stream="mjpeg">⚡ MJPEG (stały strumień)</div>
+          <div class="ui-chip" data-stream="jpeg">🖼 JPEG (klasyczny)</div>
+        </div>
+        <div class="hint">MJPEG utrzymuje jedno połączenie bez przeładowywania pamięci w WebView (z automatycznym powrotem do JPEG na starszych serwerach).</div>
+
+        <div class="row" style="margin-top:8px">
+          <div class="label">Rozmiar paska pulpitu</div>
+          <div class="row-btns" style="margin:0">
+            <div class="btn" id="rdScaleDown">A−</div>
+            <div class="btn" id="rdScaleVal">100%</div>
+            <div class="btn" id="rdScaleUp">A+</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="label">Język / Language</div>
+          <select class="field lang-field" id="langSelect">
+            <option value="en">English</option>
+            <option value="pl">Polski</option>
+            <option value="ru">Русский</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="label">Społeczność i wsparcie</div>
+          <div class="btn gold" id="supportBtn2">❤ Wsparcie</div>
+        </div>
+        <div class="row">
+          <div class="label">Wersja aplikacji</div>
+          <div class="hint" id="appVersionHint">AC Mirror 1.3.1</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="ac-toast"></div>
+
+<!-- ================= WSPARCIE / SPOLECZNOSC ================= -->
+<div id="supportModal" class="modal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-title">🌐 Społeczność i wsparcie</div>
+    <div class="hint" style="margin-bottom:10px">Dziękujemy za korzystanie z AC Mirror! Odwiedź nas lub wesprzyj rozwój aplikacji.</div>
+    <div class="link-list">
+      <div class="link-item" data-url="https://aquariuscodex.com"><span class="link-ico">🌐</span><div><div class="link-name">Strona WWW</div><div class="link-url">aquariuscodex.com</div></div></div>
+      <div class="link-item" data-url="https://www.tiktok.com/@jogin87"><span class="link-ico">🎵</span><div><div class="link-name">TikTok</div><div class="link-url">@jogin87</div></div></div>
+      <div class="link-item" data-url="https://www.facebook.com/profile.php?id=100024754463985"><span class="link-ico">📘</span><div><div class="link-name">Facebook</div><div class="link-url">facebook.com/profile.php?id=100024754463985</div></div></div>
+      <div class="link-item kofi" data-url="https://ko-fi.com/jogin87"><span class="link-ico">☕</span><div><div class="link-name">Wesprzyj (Ko-fi)</div><div class="link-url">ko-fi.com/jogin87</div></div></div>
+    </div>
+    <div class="row-btns" style="margin-top:12px">
+      <div class="btn block" id="supportCloseBtn">Zamknij</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PELNOEKRANOWY PULPIT ZDALNY ================= -->
+<div id="rdView" class="rd-view" aria-hidden="true">
+  <div class="rd-stage" id="rdStage">
+    <img id="rdImg" alt="" draggable="false">
+    <div class="rd-padhint" id="rdPadHint">Sam touchpad — bez obrazu, ruch relatywny. Przytrzymaj lub 2 palce = PPM.</div>
+    <div class="rd-cursor" id="rdCursor"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M1 1 L1 23 L6.5 17.5 L10.5 27 L14 25.5 L10 16.5 L18 16.5 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="rd-status" id="rdStatus">Łączenie…</div>
+  <div class="rd-fab" id="rdFab">☰</div>
+  <div class="rd-bar" id="rdBar">
+    <div class="rd-row">
+      <div class="rd-btn red" id="rdClose">✕</div>
+      <div class="rd-btn" id="rdMode">🖱 Trackpad</div>
+      <div class="rd-btn" id="rdKbd">⌨ Klawiatura</div>
+      <div class="rd-btn" id="rdDrag">✋ Złap</div>
+      <div class="rd-btn" id="rdRight">PPM</div>
+      <div class="rd-btn" id="rdFit">⤢ Dopasuj</div>
+      <div class="rd-btn" id="rdQuality">HD</div>
+      <div class="rd-btn" id="rdFps">Std</div>
+      <div class="rd-btn" id="rdStream">⚡ MJPEG</div>
+      <div class="rd-btn" id="rdRotate">⟳ Auto</div>
+      <div class="rd-btn" id="rdSmall">A−</div>
+      <div class="rd-btn" id="rdBig">A+</div>
+    </div>
+    <div class="rd-row rd-keys" id="rdKeysWin">
+      <div class="rd-key" data-key="esc">Esc</div>
+      <div class="rd-key" data-key="tab">Tab</div>
+      <div class="rd-key" data-key="enter">Enter</div>
+      <div class="rd-key" data-key="backspace">⌫</div>
+      <div class="rd-key" data-key="delete">Del</div>
+      <div class="rd-key" data-key="win">Win</div>
+      <div class="rd-key" data-key="alt_tab">Alt+Tab</div>
+      <div class="rd-key" data-key="left">←</div>
+      <div class="rd-key" data-key="up">↑</div>
+      <div class="rd-key" data-key="down">↓</div>
+      <div class="rd-key" data-key="right">→</div>
+      <div class="rd-key" data-scroll="up">Scroll ▲</div>
+      <div class="rd-key" data-scroll="down">Scroll ▼</div>
+      <div class="rd-key" data-scroll="left">Scroll ◀</div>
+      <div class="rd-key" data-scroll="right">Scroll ▶</div>
+      <div class="rd-key" data-combo="ctrl+c">Ctrl+C</div>
+      <div class="rd-key" data-combo="ctrl+v">Ctrl+V</div>
+      <div class="rd-key" data-combo="ctrl+z">Ctrl+Z</div>
+      <div class="rd-key" data-combo="ctrl+a">Ctrl+A</div>
+      <div class="rd-key" data-key="f5">F5</div>
+      <div class="rd-key" data-combo="win+d">Win+D</div>
+      <div class="rd-key" data-combo="alt+f4">Alt+F4</div>
+      <div class="rd-key" data-combo="ctrl+shift+esc">Menedżer</div>
+    </div>
+    <div class="rd-row rd-keys" id="rdKeysAndroid" style="display:none">
+      <div class="rd-key" data-key="android_back">◀ Wstecz</div>
+      <div class="rd-key" data-key="android_home">⬤ Home</div>
+      <div class="rd-key" data-key="android_recents">▢ Ostatnie</div>
+      <div class="rd-key" data-key="up">▲ Góra</div>
+      <div class="rd-key" data-key="down">▼ Dół</div>
+      <div class="rd-key" data-key="left">◀ Lewo</div>
+      <div class="rd-key" data-key="right">▶ Prawo</div>
+      <div class="rd-key" data-key="android_notifications">🔔 Powiadom.</div>
+      <div class="rd-key" data-key="android_wake">💡 Wybudź</div>
+      <div class="rd-key" data-key="vol_down">Vol −</div>
+      <div class="rd-key" data-key="vol_up">Vol +</div>
+      <div class="rd-key" data-key="enter">Enter</div>
+      <div class="rd-key" data-key="backspace">⌫</div>
+      <div class="rd-key" data-key="android_lock">🔒 Zablokuj</div>
+    </div>
+  </div>
+  <input id="rdInput" class="rd-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+</div>
+
+<script src="i18n.js"></script>
+<script src="qr_encoder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

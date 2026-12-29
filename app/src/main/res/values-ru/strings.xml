@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">AC Mirror — Удалённое управление</string>
+    <string name="accessibility_service_desc">Позволяет удалённо нажимать, проводить пальцем, вводить текст и использовать кнопки навигации на этом устройстве с компьютера Windows или планшета через AC Mirror.</string>
+</resources>

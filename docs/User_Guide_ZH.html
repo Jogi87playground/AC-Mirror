@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC Mirror v1.3.1 — 用户指南与使用场景（中文）</title>
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--bd:#30363d;
+  --tx:#e6edf3;--mut:#8b949e;--acc:#38bdf8;--ok:#34d399;
+  --warn:#f59e0b;--bad:#f87171;--vio:#c084fc;--gold:#fbbf24;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+header{background:linear-gradient(135deg,#0f172a,#161b22 55%,#1b263b);border-bottom:1px solid var(--bd);padding:28px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.brand{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.6px;text-transform:uppercase;text-decoration:none}
+.lang-nav{display:flex;gap:8px;flex-wrap:wrap}
+.lang-nav a{
+  text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;
+  background:var(--bg3);color:var(--tx);border:1px solid var(--bd);transition:.15s;
+}
+.lang-nav a:hover,.lang-nav a.active{border-color:var(--acc);color:var(--acc);background:rgba(56,189,248,.14)}
+header h1{margin:0 0 8px;font-size:28px;letter-spacing:.2px}
+.sub{color:var(--mut);font-size:15px;max-width:980px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px}
+.t-ok{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+.t-warn{background:rgba(245,158,11,.15);color:var(--warn);border:1px solid rgba(245,158,11,.4)}
+.t-info{background:rgba(56,189,248,.15);color:var(--acc);border:1px solid rgba(56,189,248,.4)}
+.t-vio{background:rgba(192,132,252,.15);color:var(--vio);border:1px solid rgba(192,132,252,.4)}
+
+main{max-width:1140px;margin:0 auto;padding:22px 32px 72px}
+h2{font-size:22px;margin:42px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+h2 .n{color:var(--acc);font-family:ui-monospace,Consolas,monospace;margin-right:8px}
+h3{font-size:17px;margin:22px 0 8px;color:var(--vio)}
+p,li{color:#c9d1d9}
+code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#1f242c;padding:2px 6px;border-radius:5px;color:#7dd3fc}
+kbd{border:1px solid var(--bd);color:var(--tx)}
+a{color:var(--acc)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--bd);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg2);color:var(--acc);font-weight:700}
+tr:nth-child(even) td{background:#12161c}
+
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:18px 22px;margin:14px 0}
+.toc{columns:2;column-gap:32px}
+.toc a{color:var(--acc);text-decoration:none;display:block;padding:4px 0;font-weight:600}
+.toc a:hover{text-decoration:underline}
+
+.rule{border-left:3px solid var(--ok);background:#101c16;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.warn{border-left:3px solid var(--warn);background:#1c170f;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.risk{border-left:3px solid var(--bad);background:#1e1214;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+
+.steps{counter-reset:s;list-style:none;padding-left:0;margin:12px 0}
+.steps>li{counter-increment:s;position:relative;padding:7px 0 7px 42px}
+.steps>li::before{
+  content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;
+  background:var(--bg3);border:1px solid var(--acc);color:var(--acc);font-weight:700;
+  text-align:center;line-height:26px;font-size:13px;
+}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:16px 0}
+.box{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}
+.box b{color:var(--acc);display:block;margin-bottom:6px;font-size:15.5px}
+
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.scenario{
+  background:linear-gradient(180deg,var(--bg2),#131922);border:1px solid var(--bd);
+  border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;
+}
+.scenario:hover{border-color:rgba(56,189,248,.55)}
+.sc-head{display:flex;align-items:center;gap:10px}
+.sc-num{
+  font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;
+  padding:3px 8px;border-radius:6px;background:rgba(192,132,252,.16);color:var(--vio);border:1px solid rgba(192,132,252,.35);
+}
+.sc-title{font-size:16px;font-weight:700;color:var(--tx);margin:0}
+.sc-goal{font-size:13.5px;color:var(--mut);margin:0}
+.sc-steps{margin:4px 0 0;padding-left:18px;font-size:14px}
+.sc-steps li{margin:4px 0}
+.sc-tip{margin-top:auto;padding-top:8px;border-top:1px dashed var(--bd);font-size:13px;color:var(--ok)}
+
+.diagram{
+  background:#0b0f19;border:1px solid rgba(56,189,248,.35);border-radius:12px;
+  padding:18px;margin:16px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px;
+  color:#bae6fd;overflow-x:auto;white-space:pre;line-height:1.55;
+}
+
+.chk-list{list-style:none;padding:0;margin:10px 0}
+.chk-list li{
+  display:flex;align-items:flex-start;gap:10px;padding:9px 12px;margin:6px 0;
+  background:var(--bg3);border:1px solid var(--bd);border-radius:8px;cursor:pointer;
+}
+.chk-list input{margin-top:4px;transform:scale(1.2);accent-color:var(--ok);cursor:pointer}
+.chk-list li.done{opacity:.65;border-color:rgba(52,211,153,.45)}
+.chk-list li.done span{text-decoration:line-through;color:var(--mut)}
+
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}
+.btn{
+  background:var(--bg3);color:var(--tx);border:1px solid var(--acc);border-radius:8px;
+  padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;
+}
+.btn:hover{background:rgba(56,189,248,.16)}
+.progress-pill{font-size:13px;font-weight:700;color:var(--ok);margin-left:auto}
+
+.community-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.comm-btn{
+  text-decoration:none;background:var(--bg3);border:1px solid var(--bd);color:var(--tx);
+  padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;transition:.15s;
+}
+.comm-btn:hover{border-color:var(--acc);color:var(--acc)}
+.comm-btn.kofi{border-color:rgba(251,191,36,.5);color:var(--gold)}
+
+footer{border-top:1px solid var(--bd);color:var(--mut);font-size:13px;padding:22px 32px;text-align:center}
+@media (max-width:720px){
+  header,main{padding-left:16px;padding-right:16px}
+  .toc{columns:1}
+}
+@media print{
+  body{background:#fff;color:#000}p,li,td{color:#000}
+  header,.card,.box,.scenario,.diagram{background:#fff;color:#000;border-color:#ccc}
+  .toolbar,.lang-nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="README.html">Aquarius Codex · AC Mirror v1.3.1</a>
+    <nav class="lang-nav"><a href="README.html">🏠 Hub</a><a href="User_Guide_EN.html">🇬🇧 English</a><a href="Poradnik_PL.html">🇵🇱 Polski</a><a href="Rukovodstvo_RU.html">🇷🇺 Русский</a><a href="User_Guide_ZH.html" class="active">🇨🇳 中文</a></nav>
+  </div>
+  <h1>AC Mirror v1.3.1 — 用户指南与实用场景</h1>
+  <div class="sub">无需第三方云中转的双向远程桌面与屏幕镜像：<b>Windows ↔ Android 手机（服务器）↔ 平板电脑</b>。5 秒扫码配对，自动按 <code>局域网 (LAN) → Tailscale → Cloudflare Tunnel</code> 切换最佳线路。</div>
+  <div class="badges">
+    <span class="tag t-info">Windows + Android APK v1.3.1</span>
+    <span class="tag t-ok">免 Root 双向远程控制</span>
+    <span class="tag t-vio">支持 4 种语言：EN · PL · RU · 中文</span>
+    <span class="tag t-warn">开源 / 非商业许可证</span>
+  </div>
+</header>
+
+<main>
+
+<div class="card toc"><a href="#overview">1. 功能概览与系统架构</a><a href="#install">2. 安装与远程网络配置</a><a href="#windows">3. Windows 应用详解（控制端 + 主机）</a><a href="#android">4. Android 应用详解（远程桌面 + 服务器模式）</a><a href="#scenarios">5. 七大真实使用场景指南</a><a href="#checklist">6. 首次部署交互式检查清单</a><a href="#troubleshooting">7. 常见问题排查 (FAQ)</a><a href="#security">8. 安全机制、许可证与社区支持</a></div>
+
+<h2 id="overview"><span class="n">01</span>AC Mirror 核心功能与多设备协同架构</h2>
+<div class="diagram">                 ┌────────────────────────────────────────────────┐
+                 │               WINDOWS 电脑（主机）              │
+                 │   • AC Mirror.exe (:8766) — 主机 + 查看器      │
+                 │   • MJPEG/JPEG 视频流 + Win32 SendInput        │
+                 └───────────────▲────────────────┬───────────────┘
+          用平板或手机全屏远控   │                │  在电脑上查看并用鼠键
+          Windows 桌面           │                │  控制 Android 手机
+                                 │                ▼
+┌────────────────────────────────┴───┐        ┌────────────────────────────────────┐
+│      平板 / 手机（远程控制端）      │───────►│    ANDROID 手机（24/7 服务器）     │
+│   • AC Mirror APK（客户端）        │ 局域网/│   • AC Mirror APK（服务器模式）    │
+│   • 多设备卡片一键切换             │ Tailsc.│   • MediaProjection（实时画面）    │
+│   • 触控板 / 触摸 / 仅触控板       │        │   • 无障碍服务（免 Root 触控注入） │
+└────────────────────────────────────┘        └────────────────────────────────────┘</div>
+<table>
+  <thead><tr><th>控制方向</th><th>功能说明</th></tr></thead>
+  <tbody><tr><td><b>Windows → Android 手机（服务器）</b></td><td>在电脑显示器上实时查看手机屏幕，并用鼠标（左键 = 轻触、右键 = 长按、拖动 = 滑动、滚轮 = 滚动）、电脑键盘及 Android 导航栏（返回、主页、最近任务、通知、唤醒、锁定）进行完整控制。</td></tr><tr><td><b>Android 平板 / 手机 → Windows 电脑</b></td><td>全屏远程控制电脑桌面：支持触控板、直接触摸、仅触控板三种模式，支持即时右键、双指缩放、窗口拖拽、键盘输入及 Windows 快捷键（Ctrl+C/V/Z、Alt+Tab、Win+D、任务管理器）。</td></tr><tr><td><b>Android 平板 → Android 手机（服务器）</b></td><td>用一台平板直接管理一台或多台作为服务器的 Android 手机，在电脑与手机卡片之间一键切换。</td></tr><tr><td><b>随时随地全球访问</b></td><td>自动（Auto）模式下按优先级智能寻路：本地 Wi-Fi（<code>局域网 LAN</code>）→ 跨网加密 P2P（<code>Tailscale 100.x.y.z</code>）→ 备用公共隧道（<code>Cloudflare Quick Tunnel</code>）及内置应急网页端。</td></tr></tbody>
+</table>
+<div class="rule"><b>兼容性与应急网页端：</b> AC Mirror 同时兼容 <code>acmirror://pair?d=...</code> 与 <code>acalex://pair?d=...</code>（AC Remote Host）配对链接。每台运行中的主机（Windows 或 Android）均在 <code>http://&lt;IP&gt;:8766/</code> 提供轻量级网页查看器。</div>
+
+<h2 id="install"><span class="n">02</span>安装与准备工作</h2>
+<div class="grid">
+  <div class="box">
+    <b>🖥️ Windows (PC)</b>
+    <ol class="steps"><li>运行 <code>desktop\dist\AC Mirror.exe</code>（或双击 <code>start_ac_mirror.bat</code>，源码运行：<code>python desktop\ac_mirror_app.py</code>）。</li><li>首次启动时请在 Windows 防火墙中允许“专用网络”，或在“共享此电脑”选项卡中点击 <b>Firewall</b> 按钮一键放行端口。</li><li>点击关闭按钮后程序会最小化到时钟旁的<b>系统托盘</b>继续运行。</li></ol>
+  </div>
+  <div class="box">
+    <b>📱 Android (Phone &amp; Tablet)</b>
+    <ol class="steps"><li>在手机或平板上安装 <code>AC_Mirror_v.1.3.1.apk</code>（支持 Android 8.0 / API 26 及以上）。</li><li>若手机将作为 <b>24/7 服务器</b>运行，请关闭其电池优化（<i>设置 → 应用 → AC Mirror → 电池 → 无限制</i>）。</li><li>在顶部栏选择界面语言（EN / PL / RU / 中文），切换立即生效。</li></ol>
+  </div>
+  <div class="box">
+    <b>🌍 跨互联网远程连接（Tailscale）</b>
+    <ol class="steps"><li>在电脑、手机和平板上安装免费的 <b>Tailscale</b> 并登录同一账号。</li><li>每台设备都会分配固定的 <code>100.x.y.z</code> 虚拟内网地址，无需配置路由器端口映射即可异地直连。</li><li>AC Mirror 会自动识别 Tailscale 地址并将其与局域网 IP 一起写入配对二维码。</li></ol>
+  </div>
+</div>
+
+<h2 id="windows"><span class="n">03</span>Windows 应用功能详解</h2>
+<div class="card">
+  <h3>窗口顶部栏与系统托盘</h3>
+  <ul><li><b>🌐 语言</b>：在 English / Polski / Русский / 中文 之间切换（若主机正在运行，重启界面后会自动恢复运行）。</li><li><b>❤ 支持</b>：打开社区链接与赞助支持窗口。</li><li><b>主机状态</b>：实时显示 <i>已停止</i> / <i>正在启动</i> / <i>运行中 :8766</i>。右键点击系统托盘图标可快速打开主界面、重启主机或退出程序。</li></ul>
+  <h3>“📱 设备（查看与控制）”选项卡</h3>
+  <table>
+    <thead><tr><th>按钮</th><th>功能说明</th></tr></thead>
+    <tbody><tr><td><b>▶ 连接并控制（或双击设备）</b></td><td>打开所选手机或电脑的实时画面与交互控制窗口。</td></tr><tr><td><b>📋 粘贴二维码 / URI</b></td><td>通过剪贴板中的 <code>acmirror://pair?d=...</code> 或 <code>acalex://pair?d=...</code> 配对链接秒级添加设备。</td></tr><tr><td><b>➕ 手动添加 / ✏ 编辑</b></td><td>自定义设备名称、类型（<code>android</code>/<code>windows</code>）、局域网 IP、端口、Tailscale 地址、隧道 URL、令牌及连接模式。</td></tr><tr><td><b>🔎 在局域网中查找</b></td><td>通过 UDP 9877 广播（带 HMAC 校验）自动搜索同一局域网内的 AC Mirror 主机。</td></tr><tr><td><b>🔌 测试 / 🗑 删除</b></td><td>测试设备连通性与令牌有效性，或从列表中移除设备。</td></tr></tbody>
+  </table>
+  <h3>查看与控制窗口（Viewer）</h3>
+  <ul><li><b>鼠标操作：</b>左键 = 点击/轻触；按住左键拖动 = 滑动（Swipe）；右键 = 右击（在 Android 上为长按）；双击与滚轮 = 上下滚动。</li><li><b>键盘输入：</b>直接在窗口打字，或使用底部输入框 + <b>输入+回车</b>一次性发送整段文字。<kbd>F11</kbd> 切换全屏，<kbd>Esc</kbd> 退出全屏。</li><li><b>画质与帧率：</b>支持实时切换 <b>LITE / SD / HD / FHD</b> 画质与 <b>Std / 10 / 14 / 30 帧/秒</b>。</li><li><b>专用快捷栏：</b>Android 模式显示 <i>◀ 返回、主页、▢ 最近、🔔 通知、💡 唤醒、🔒 锁定</i>；Windows 模式显示 <i>关闭屏幕、锁定电脑、静音、任务管理器</i>。</li></ul>
+  <h3>“🖥️ 共享此电脑（主机 + 二维码）”选项卡</h3>
+  <ol class="steps"><li>设置绑定 IP（默认 <code>0.0.0.0</code>）与 HTTP 端口（默认 <code>8766</code>）。</li><li>查看或随机生成访问<b>令牌（Token）</b>，按需勾选：<b>局域网信标</b>、<b>Cloudflare Tunnel</b>、<b>Windows 开机自启</b>、<b>启动时最小化到托盘</b>。</li><li>点击 <b>▶ START Host</b> 启动服务（首次使用可点击 <b>Firewall</b> 放行防火墙）。</li><li>使用 Android 端 AC Mirror 扫描右侧<b>二维码</b>（10 分钟内有效），或点击 <b>📋 复制配对地址</b>。点击 <b>🔑 新令牌 + 二维码</b>可立即使所有旧配对失效。</li></ol>
+</div>
+
+<h2 id="android"><span class="n">04</span>Android 应用详解 — 远程桌面与服务器模式</h2>
+<div class="card">
+  <h3>顶部状态栏</h3>
+  <ul><li>四语言即时切换（EN / PL / RU / 中文），同步更新主界面、扫码界面与后台常驻通知。</li><li><b>服务器：关闭 / :8766</b> 状态按钮 — 点击即可直达服务器模式配置页。</li></ul>
+  <h3>“🖥️ 桌面与设备”选项卡</h3>
+  <ul><li><b>已保存设备卡片：</b>点击卡片选中设备；点击 <b>▶</b> 进入全屏控制，<b>⚙</b> 编辑参数，<b>✕</b> 删除设备。</li><li><b>📷 扫描二维码：</b>基于设备端 ML Kit 本地识别二维码，相机画面绝不上传网络。</li><li><b>快速预览与迷你触控板：</b>无需进入全屏即可查看实时预览、操作触控板（左键/右键/滚动）并发送文本与系统快捷键。</li></ul>
+  <h3>全屏远程桌面 — 控制模式与手势</h3>
+  <table>
+    <thead><tr><th>操作 / 手势</th><th>🖱 Trackpad</th><th>👆 Touch</th><th>▣ Touchpad-Only</th></tr></thead>
+    <tbody><tr><td><b>光标移动</b></td><td>单指滑动移动屏幕虚拟光标</td><td>直接点击触摸所在位置</td><td>纯黑触控板相对移动（0 视频流量）</td></tr><tr><td><b>左键点击 / 轻触</b></td><td>单指轻触</td><td>轻触画面目标位置</td><td>单指轻触</td></tr><tr><td><b>右键点击 / 长按</b></td><td>工具栏 <code>右键</code> 按钮、长按约 0.5 秒或双指轻触</td><td>长按目标约 0.5 秒、<code>右键</code>+轻触或双指轻触</td><td><code>右键</code> 按钮、长按或双指轻触</td></tr><tr><td><b>拖拽窗口 / 滑动</b></td><td>工具栏 <code>✋ 抓取</code> 按钮或轻触后拖动</td><td>单指在画面上拖动</td><td>轻触后拖动</td></tr><tr><td><b>页面滚动</b></td><td>双指上下滑动或点击 <code>Scroll ▲▼◀▶</code></td><td>双指上下滑动</td><td>双指上下滑动</td></tr><tr><td><b>画面缩放</b></td><td>双指张开 / 捏合缩放</td><td>双指张开 / 捏合缩放</td><td>—</td></tr></tbody>
+  </table>
+  <p><b>可折叠工具栏（☰ 按钮）：</b>随时切换触控模式、弹出键盘（<code>⌨</code>）、开启窗口抓取（<code>✋</code>）、适应屏幕（<code>⤢</code>）、调节画质（LITE/SD/HD/FHD）、限制帧率（Std/10/14/30）、切换 <code>⚡ MJPEG</code> / <code>🖼 JPEG</code>、锁定横竖屏（<code>⟳</code>）及缩放按钮大小（<code>A−/A+</code>）。</p>
+  <h3>“📱 服务器模式（主机）”选项卡 — 把手机变成服务器</h3>
+  <ol class="steps"><li>点击 <b>♿ 启用无障碍</b>，开启 <i>AC Mirror — 远程控制</i> 服务（无需 Root 即可实现远程点击、滑动、输入文字与导航按键）。</li><li>点击 <b>▶ 启动服务器 + 屏幕</b> 并确认系统的屏幕录制授权弹窗（<code>MediaProjection</code>），通知栏将显示服务器运行状态。</li><li>用平板扫描手机上的<b>二维码</b>，或点击 <b>📋 复制配对地址</b>并粘贴到 Windows 版 AC Mirror 中即可连接。</li></ol>
+  <div class="warn"><b>Android 13 / 14 / 15+（小米澎湃 OS / MIUI、三星 One UI 等）特别提示：</b>如果无障碍开关变灰显示“受限设置”，请在 AC Mirror 服务器页面点击 <b>ℹ 应用设置</b> → 点击右上角（或底部）<b>⋮</b> 菜单 → 选择<b>允许受限设置</b>，然后返回无障碍页面开启服务。</div>
+</div>
+
+<h2 id="scenarios"><span class="n">05</span>七大实用场景指南</h2>
+<p>以下是结合家庭、办公与出差需求整理的 7 个典型落地场景与操作步骤：</p>
+<div class="scenario-grid">
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#01</span>
+            <h3 class="sc-title">躺在沙发或床上用平板远控电脑（影音娱乐与演示）</h3>
+          </div>
+          <p class="sc-goal">在客厅沙发或卧室轻松控制连接显示器或电视的 Windows 电脑。</p>
+          <ol class="sc-steps"><li>在电脑端打开“共享此电脑”并点击 <b>▶ START Host</b>。</li><li>拿起平板点击 <b>📷 扫描二维码</b>，扫描电脑屏幕二维码后点击设备卡片上的 <b>▶</b>。</li><li>使用 <b>🖱 触控板</b>模式配合双指缩放浏览内容，休息时一键点击<b>关闭屏幕</b>或<b>锁定</b>。</li></ol>
+          <div class="sc-tip">💡 在旧款平板上建议选择 SD 画质 + 14 帧/秒，既清晰又能大幅降低发热与触控延迟。</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#02</span>
+            <h3 class="sc-title">闲置旧手机变身 24/7 全天候家庭微服务器</h3>
+          </div>
+          <p class="sc-goal">将抽屉里的旧 Android 手机插上电源长期运行（查收验证码短信/2FA、智能家居中控、挂机测试等）。</p>
+          <ol class="sc-steps"><li>在旧手机上安装 APK，并将 AC Mirror 与 Tailscale 的电池策略设为“无限制”。</li><li>开启 <b>♿ 无障碍服务</b> 并点击 <b>▶ 启动服务器 + 屏幕</b>。</li><li>复制配对地址到 Windows 电脑（<b>📋 粘贴二维码 / URI</b>），即可在电脑桌面小窗口中用鼠键操控手机；闲置时点击 <b>🔒 锁定</b>，需要时远程点击 <b>💡 唤醒</b>。</li></ol>
+          <div class="sc-tip">💡 在 Tailscale 网页后台为该手机开启“Disable key expiry”（禁用密钥过期），实现全年无人值守连接。</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#03</span>
+            <h3 class="sc-title">一台平板作为多设备统一控制中心</h3>
+          </div>
+          <p class="sc-goal">在一台桌面或壁挂平板上集中管理主力电脑、客厅电脑以及多台服务器手机。</p>
+          <ol class="sc-steps"><li>使用平板依次扫描各台 Windows 电脑和 Android 服务器手机的配对二维码。</li><li>所有设备都会保存在<b>🖥️ 桌面与设备</b>列表中，并以 🖥️（电脑）和 📱（手机）图标区分。</li><li>点击任意卡片右侧的 <b>▶</b> 即可秒速切换，底部快捷栏会自动切换为 Windows 快捷键或 Android 导航键。</li></ol>
+          <div class="sc-tip">💡 配对前在各主机上设置清晰的名称（如“书房电脑”、“短信网关手机”），方便快速识别。</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#04</span>
+            <h3 class="sc-title">出差与异地零配置全球访问（自动：局域网 → Tailscale）</h3>
+          </div>
+          <p class="sc-goal">在酒店、办公室或 4G/5G 移动网络下安全连接家中的电脑或旧手机，无需公网 IP 或路由器端口转发。</p>
+          <ol class="sc-steps"><li>出行前在所有设备上登录同一 Tailscale 账号并扫码配对（连接模式默认设为<b>自动 Auto</b>）。</li><li>在家中同一 Wi-Fi 下，AC Mirror 自动优先走局域网直连，零外网流量、超低延迟。</li><li>离开家切换到蜂窝网络或外地 Wi-Fi 时，应用会自动无缝切换至 <code>100.x.y.z</code> Tailscale 加密通道，无需手动改配置。</li></ol>
+          <div class="sc-tip">💡 使用手机流量远程连接时，可在工具栏切换为 LITE 画质 + 10 帧/秒或 🖼 JPEG 模式以节省流量。</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#05</span>
+            <h3 class="sc-title">临时访客与应急免安装访问（Cloudflare Tunnel + 网页浏览器）</h3>
+          </div>
+          <p class="sc-goal">在无法安装 Tailscale 或客户端软件的外部设备上临时查看家中 Windows 电脑。</p>
+          <ol class="sc-steps"><li>在 Windows 主机选项卡中勾选 <b>Cloudflare Tunnel</b> 并启动主机，程序会自动生成 <code>https://...trycloudflare.com</code> 公网加密链接。</li><li>用手机重新扫码，或直接在任意浏览器中打开生成的 HTTPS 网址。</li><li>在网页弹窗中输入访问令牌（Token）即可立即查看实时屏幕。</li></ol>
+          <div class="sc-tip">💡 临时会话结束后，请取消勾选 Cloudflare Tunnel 并点击“🔑 新令牌 + 二维码”立即收回访问权限。</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#06</span>
+            <h3 class="sc-title">显示器旁的无线触控板与快捷键面板（仅触控板模式）</h3>
+          </div>
+          <p class="sc-goal">坐在电脑显示器或电视前时，把手机或平板当作高精度无线触控板与快捷宏键盘使用。</p>
+          <ol class="sc-steps"><li>连接 Windows 电脑并进入全屏远程桌面（<b>▶</b>）。</li><li>点击工具栏上的模式按钮切换至 <b>▣ 仅触控板</b>模式。</li><li>此时视频流完全关闭（零网络带宽占用、极低耗电），整个手机屏幕化为支持右键、双指滚动及 <code>Ctrl+C/V</code>、<code>Alt+Tab</code>、<code>Win+D</code>、<code>任务管理器</code> 快捷栏的无线触控板。</li></ol>
+          <div class="sc-tip">💡 点击工具栏的 A+ 按钮放大快捷键尺寸，即可把手机变成顺手的桌面快捷控制台。</div>
+        </article>
+        
+        <article class="scenario">
+          <div class="sc-head">
+            <span class="sc-num">#07</span>
+            <h3 class="sc-title">远程协助家人排障与免数据线真机测试</h3>
+          </div>
+          <p class="sc-goal">远程帮父母亲友设置手机/电脑，或在不插 USB/ADB 数据线的情况下用鼠键测试 Android 真机应用。</p>
+          <ol class="sc-steps"><li>请对方开启服务器模式（Android）或主机（Windows），点击 <b>📋 复制配对地址</b>并通过聊天软件发给你。</li><li>在你的 AC Mirror 中点击 <b>📋 粘贴二维码 / URI</b>，即可直观地远程演示与操作。</li><li>协助结束后，对方点击 <b>⏹ 停止</b> 并点击 <b>🔑 生成新令牌</b>，确保后续绝对不会在未经允许时被再次连接。</li></ol>
+          <div class="sc-tip">💡 配对链接内置 10 分钟有效期，即使留在聊天记录中也会自动过期失效，安全放心。</div>
+        </article>
+        </div>
+
+<h2 id="checklist"><span class="n">06</span>首次部署交互式检查清单</h2>
+<div class="card">
+  <div class="toolbar">
+    <button class="btn" id="chkReset" type="button">↻ 重置进度</button>
+    <button class="btn" onclick="window.print()" type="button">🖨 打印 / 导出 PDF</button>
+    <span class="progress-pill" id="chkProgress">0 / 0</span>
+  </div>
+  <ul class="chk-list"><li><input type="checkbox"><span>已在 Windows 上启动 AC Mirror，并通过 Firewall 按钮放行 8766 端口。</span></li><li><input type="checkbox"><span>已在 Android 手机和/或平板上安装 AC_Mirror_v.1.3.1.apk。</span></li><li><input type="checkbox"><span>（可选）已在所有设备上安装 Tailscale 并登录同一账号。</span></li><li><input type="checkbox"><span>已在作为服务器的手机上开启无障碍服务“AC Mirror — 远程控制”。</span></li><li><input type="checkbox"><span>已将服务器手机上 AC Mirror（及 Tailscale）的电池设置改为“无限制”。</span></li><li><input type="checkbox"><span>已完成扫码或链接配对，并测试右键点击与双指滚动/缩放手势。</span></li></ul>
+</div>
+
+<h2 id="troubleshooting"><span class="n">07</span>常见问题排查 (FAQ)</h2>
+<table>
+  <thead><tr><th>现象 / 提示信息</th><th>原因与解决方法</th></tr></thead>
+  <tbody><tr><td><b>提示“令牌错误 (401)” / “已拒绝”</b></td><td>主机上的令牌已更新。请刷新并重新扫描二维码，或手动输入最新令牌。</td></tr><tr><td><b>提示“配对码已过期”</b></td><td>出于安全考虑，二维码与配对链接有效期为 10 分钟。请在主机端点击 <b>↻ 刷新二维码</b> 后重新扫描。</td></tr><tr><td><b>手机黑屏 / 看不到画面</b></td><td>每次启动服务器或重启手机后，Android 系统都要求确认录屏权限。请在手机端点击 <b>▶ 启动服务器 + 屏幕</b> 并点击“立即开始”。</td></tr><tr><td><b>能看到手机画面，但无法点击或滑动</b></td><td>无障碍服务未开启或被省电策略冻结。请开启 <i>AC Mirror — 远程控制</i>（若已开启可关闭再重开一次），并将电池优化设为“无限制”。</td></tr><tr><td><b>Android 13+ 无障碍开关变灰无法开启</b></td><td>在服务器模式页面点击 <b>ℹ 应用设置</b> → 右上角或底部 <b>⋮</b> 菜单 → 点击<b>允许受限设置</b>。</td></tr><tr><td><b>“在局域网中查找”搜索不到设备</b></td><td>请确认两台设备连接同一 Wi-Fi（未开启访客网络隔离），并在 Windows 端点击 <b>Firewall</b> 按钮。</td></tr><tr><td><b>画面卡顿或延迟较高</b></td><td>在工具栏将画质调为 <b>LITE</b> 或 <b>SD</b>，将帧率限制在 <b>10–14 帧/秒</b>，或切换为 <b>🖼 JPEG</b> 模式。</td></tr></tbody>
+</table>
+
+<h2 id="security"><span class="n">08</span>安全机制、许可证与社区支持</h2>
+<div class="card">
+  <ul><li><b>恒定时间令牌校验：</b>所有画面抓取、视频流与控制指令均需验证 <code>X-AC-Token</code>。请勿公开分享包含有效令牌的二维码截图。</li><li><b>相机 100% 本地隐私：</b>Android 端扫码采用设备端本地 ML Kit 引擎，不向任何服务器上传图像。</li><li><b>一键吊销权限：</b>随时生成新令牌即可立即切断所有旧设备的访问权限。</li></ul>
+  <div class="rule"><b>软件许可证：</b> AC Mirror 采用 <b>Aquarius Codex 非商业许可证</b>（<a href="../LICENSE">LICENSE</a>）开放源代码 — 免费用于个人、家庭与教育用途。任何商业或企业用途请联系作者获取商业授权（<code>contact@aquariuscodex.com</code>）。</div>
+  
+    <div class="community-links">
+      <a class="comm-btn" href="https://aquariuscodex.com" target="_blank" rel="noopener">🌐 官方网站: aquariuscodex.com</a>
+      <a class="comm-btn" href="https://www.tiktok.com/@jogin87" target="_blank" rel="noopener">🎵 TikTok: @jogin87</a>
+      <a class="comm-btn" href="https://www.facebook.com/profile.php?id=100024754463985" target="_blank" rel="noopener">📘 Facebook</a>
+      <a class="comm-btn kofi" href="https://ko-fi.com/jogin87" target="_blank" rel="noopener">☕ 在 Ko-fi 上支持我们: ko-fi.com/jogin87</a>
+    </div>
+    
+</div>
+
+</main>
+
+<footer>
+  AC Mirror v1.3.1 · Copyright &copy; 2026 Michał Chałupczak (@jogin87) · Aquarius Codex · <a href="../LICENSE">Non-Commercial License</a> · <a href="../THIRD_PARTY_LICENSES">Third-Party Licenses</a>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'ac_mirror_guide_chk_' + document.documentElement.lang;
+  var items = document.querySelectorAll('.chk-list li');
+  var pill = document.getElementById('chkProgress');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  function update(){
+    var done = 0;
+    items.forEach(function(li, idx){
+      var cb = li.querySelector('input');
+      if(cb.checked){ li.classList.add('done'); done++; }
+      else { li.classList.remove('done'); }
+      saved[idx] = cb.checked;
+    });
+    if(pill) pill.textContent = done + ' / ' + items.length;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+  }
+  items.forEach(function(li, idx){
+    var cb = li.querySelector('input');
+    if(saved[idx]) cb.checked = true;
+    li.addEventListener('click', function(e){
+      if(e.target !== cb) cb.checked = !cb.checked;
+      update();
+    });
+  });
+  var resetBtn = document.getElementById('chkReset');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      items.forEach(function(li){ li.querySelector('input').checked = false; });
+      update();
+    });
+  }
+  update();
+})();
+</script>
+
+</body>
+</html>

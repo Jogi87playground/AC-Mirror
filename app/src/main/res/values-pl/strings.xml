@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">AC Mirror — Zdalne sterowanie</string>
+    <string name="accessibility_service_desc">Pozwala zdalnie klikać, przesuwać, wpisywać tekst i używać przycisków nawigacji na tym urządzeniu z komputera Windows lub tabletu przez AC Mirror.</string>
+</resources>
