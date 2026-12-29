@@ -17,7 +17,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Aquarius%20Codex%20Non--Commercial-f59e0b" alt="Non-Commercial License"></a>
 </p>
 
-**Download / Pobierz / Скачать / 下载:** [Windows + Android (Chomikuj.pl)](https://chomikuj.pl/dev.jogin87/AC+Mirror) &nbsp;|&nbsp; **Website:** [aquariuscodex.com/ac-mirror](https://www.aquariuscodex.com/ac-mirror/)
+**Download / Pobierz / Скачать / 下载:** [GitHub Releases](https://github.com/Jogi87playground/AC-Mirror/releases/latest) &nbsp;|&nbsp; [Windows + Android (Chomikuj.pl)](https://chomikuj.pl/dev.jogin87/AC+Mirror) &nbsp;|&nbsp; **Website:** [aquariuscodex.com/ac-mirror](https://www.aquariuscodex.com/ac-mirror/)
 
 ---
 
@@ -85,7 +85,7 @@ Full step-by-step manuals, 7 real-world usage scenarios, interactive setup check
 ## 🚀 Quick Start & Building From Source
 
 ### 1. Windows (Desktop Viewer + Host)
-- **Prebuilt release binary:** run `AC Mirror.exe` from the [download folder](https://chomikuj.pl/dev.jogin87/AC+Mirror).
+- **Prebuilt release binary:** run `AC Mirror.exe` from [GitHub Releases](https://github.com/Jogi87playground/AC-Mirror/releases/latest) or [Chomikuj.pl](https://chomikuj.pl/dev.jogin87/AC+Mirror).
 - **From this repository:** `start_ac_mirror.bat` (after installing the requirements below).
 - **Run from Python 3.10+ source:**
   ```powershell
@@ -98,7 +98,7 @@ Full step-by-step manuals, 7 real-world usage scenarios, interactive setup check
   ```
 
 ### 2. Android (Client + 24/7 Server Mode APK)
-- **Prebuilt APK:** install the `.apk` from the [download folder](https://chomikuj.pl/dev.jogin87/AC+Mirror) (Android 8.0 / API 26+).
+- **Prebuilt APK:** install the `.apk` from [GitHub Releases](https://github.com/Jogi87playground/AC-Mirror/releases/latest) or [Chomikuj.pl](https://chomikuj.pl/dev.jogin87/AC+Mirror) (Android 8.0 / API 26+).
 - **Build APK from source (JDK 17/21 + Android SDK 35):**
   ```powershell
   tools\build_apk.bat
