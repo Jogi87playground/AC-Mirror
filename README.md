@@ -47,6 +47,19 @@
 
 ---
 
+## Screenshots / Zrzuty ekranu / Скриншоты / 截图
+
+Android app, demo data / aplikacja na Androida, dane pokazowe.
+
+| | Devices / Urządzenia / Устройства / 设备 | Server Mode / Tryb Serwera / Режим сервера / 服务器模式 |
+|---|---|---|
+| **EN** | ![EN](docs/screenshots/android_urzadzenia_en.jpg) | ![EN](docs/screenshots/android_serwer_en.jpg) |
+| **PL** | ![PL](docs/screenshots/android_urzadzenia_pl.jpg) | ![PL](docs/screenshots/android_serwer_pl.jpg) |
+| **RU** | ![RU](docs/screenshots/android_urzadzenia_ru.jpg) | ![RU](docs/screenshots/android_serwer_ru.jpg) |
+| **中文** | ![中文](docs/screenshots/android_urzadzenia_zh.jpg) | ![中文](docs/screenshots/android_serwer_zh.jpg) |
+
+---
+
 ## 📚 User Guides & Usage Scenarios (HTML) / Poradniki i scenariusze
 
 Full step-by-step manuals, 7 real-world usage scenarios, interactive setup checklists, and troubleshooting guides are located in [`docs/`](docs/README.html):
