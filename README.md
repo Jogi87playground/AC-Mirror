@@ -49,7 +49,11 @@
 
 ## Screenshots / Zrzuty ekranu / Скриншоты / 截图
 
-Android app, demo data / aplikacja na Androida, dane pokazowe.
+**Windows** (private data covered / dane prywatne zakryte)
+
+![AC Mirror, Windows](docs/screenshots/windows_pl.jpg)
+
+**Android** (demo data / dane pokazowe)
 
 | | Devices / Urządzenia / Устройства / 设备 | Server Mode / Tryb Serwera / Режим сервера / 服务器模式 |
 |---|---|---|
