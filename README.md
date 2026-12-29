@@ -51,7 +51,11 @@
 
 **Windows** (private data covered / dane prywatne zakryte)
 
-![AC Mirror, Windows](docs/screenshots/windows_pl.jpg)
+| EN | PL |
+|---|---|
+| ![EN](docs/screenshots/windows_en.jpg) | ![PL](docs/screenshots/windows_pl.jpg) |
+| **RU** | **中文** |
+| ![RU](docs/screenshots/windows_ru.jpg) | ![中文](docs/screenshots/windows_zh.jpg) |
 
 **Android** (demo data / dane pokazowe)
 
